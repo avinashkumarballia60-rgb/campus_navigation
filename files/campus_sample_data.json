@@ -1,0 +1,351 @@
+{
+  "university": {
+    "name": "Lucknow State University",
+    "short_name": "LSU",
+    "city": "Lucknow",
+    "state": "Uttar Pradesh",
+    "established": 1975,
+    "total_area_acres": 85,
+    "total_buildings": 12,
+    "coordinates": {
+      "lat": 26.8467,
+      "lng": 80.9462
+    }
+  },
+
+  "buildings": [
+    {
+      "id": "BLD001",
+      "name": "Main Academic Block",
+      "short_name": "MAB",
+      "floors": 4,
+      "coordinates": { "lat": 26.8470, "lng": 80.9465 },
+      "entrances": [
+        { "label": "Main Gate (North)", "lat": 26.8472, "lng": 80.9465 },
+        { "label": "Side Gate (East)", "lat": 26.8470, "lng": 80.9468 }
+      ],
+      "tags": ["classrooms", "lectures", "academic"]
+    },
+    {
+      "id": "BLD002",
+      "name": "Administration Block",
+      "short_name": "ADMIN",
+      "floors": 3,
+      "coordinates": { "lat": 26.8465, "lng": 80.9460 },
+      "entrances": [
+        { "label": "Front Entrance", "lat": 26.8466, "lng": 80.9460 }
+      ],
+      "tags": ["admin", "registrar", "scholarship", "fees", "ID card", "documents"]
+    },
+    {
+      "id": "BLD003",
+      "name": "Science & Engineering Block",
+      "short_name": "SEB",
+      "floors": 5,
+      "coordinates": { "lat": 26.8475, "lng": 80.9470 },
+      "entrances": [
+        { "label": "Main Entrance", "lat": 26.8476, "lng": 80.9470 },
+        { "label": "Lab Wing Entrance", "lat": 26.8475, "lng": 80.9473 }
+      ],
+      "tags": ["labs", "engineering", "science", "workshop"]
+    },
+    {
+      "id": "BLD004",
+      "name": "Central Library",
+      "short_name": "LIB",
+      "floors": 3,
+      "coordinates": { "lat": 26.8462, "lng": 80.9468 },
+      "entrances": [
+        { "label": "Library Main Gate", "lat": 26.8463, "lng": 80.9468 }
+      ],
+      "tags": ["library", "books", "reading", "study", "research"]
+    },
+    {
+      "id": "BLD005",
+      "name": "Student Services Center",
+      "short_name": "SSC",
+      "floors": 2,
+      "coordinates": { "lat": 26.8460, "lng": 80.9463 },
+      "entrances": [
+        { "label": "Main Entrance", "lat": 26.8461, "lng": 80.9463 }
+      ],
+      "tags": ["canteen", "cafeteria", "food", "health", "medical", "sports", "gym", "student welfare"]
+    },
+    {
+      "id": "BLD006",
+      "name": "Hostel Block A (Boys)",
+      "short_name": "HBA",
+      "floors": 5,
+      "coordinates": { "lat": 26.8480, "lng": 80.9455 },
+      "entrances": [
+        { "label": "Hostel Gate", "lat": 26.8481, "lng": 80.9455 }
+      ],
+      "tags": ["hostel", "boys", "accommodation", "warden"]
+    },
+    {
+      "id": "BLD007",
+      "name": "Hostel Block B (Girls)",
+      "short_name": "HBG",
+      "floors": 5,
+      "coordinates": { "lat": 26.8478, "lng": 80.9452 },
+      "entrances": [
+        { "label": "Hostel Gate", "lat": 26.8479, "lng": 80.9452 }
+      ],
+      "tags": ["hostel", "girls", "accommodation", "warden"]
+    }
+  ],
+
+  "rooms": [
+    { "id": "R101", "building_id": "BLD001", "floor": 1, "room_number": "101", "name": "Lecture Hall A", "capacity": 120, "type": "lecture_hall", "tags": ["lecture", "large class", "projector"] },
+    { "id": "R102", "building_id": "BLD001", "floor": 1, "room_number": "102", "name": "Lecture Hall B", "capacity": 120, "type": "lecture_hall", "tags": ["lecture", "large class"] },
+    { "id": "R103", "building_id": "BLD001", "floor": 1, "room_number": "103", "name": "Seminar Room 1", "capacity": 40, "type": "seminar", "tags": ["seminar", "presentation", "small class"] },
+    { "id": "R201", "building_id": "BLD001", "floor": 2, "room_number": "201", "name": "Computer Lab 1", "capacity": 60, "type": "computer_lab", "tags": ["computer", "lab", "IT"] },
+    { "id": "R202", "building_id": "BLD001", "floor": 2, "room_number": "202", "name": "Drawing Hall", "capacity": 80, "type": "drawing_hall", "tags": ["drawing", "architecture", "design"] },
+    { "id": "R301", "building_id": "BLD001", "floor": 3, "room_number": "301", "name": "Physics Lab", "capacity": 30, "type": "lab", "tags": ["physics", "lab", "experiment"] },
+    { "id": "R302", "building_id": "BLD001", "floor": 3, "room_number": "302", "name": "Chemistry Lab", "capacity": 30, "type": "lab", "tags": ["chemistry", "lab", "experiment"] },
+    { "id": "R401", "building_id": "BLD001", "floor": 4, "room_number": "401", "name": "Examination Hall", "capacity": 200, "type": "exam_hall", "tags": ["exam", "test", "examination"] },
+    { "id": "A101", "building_id": "BLD002", "floor": 1, "room_number": "A-101", "name": "Fee Counter", "capacity": null, "type": "admin_office", "tags": ["fees", "tuition", "fine", "payment", "challan", "money"] },
+    { "id": "A102", "building_id": "BLD002", "floor": 1, "room_number": "A-102", "name": "Admission Office", "capacity": null, "type": "admin_office", "tags": ["admission", "enrollment", "new student", "form"] },
+    { "id": "A201", "building_id": "BLD002", "floor": 2, "room_number": "A-201", "name": "Registrar Office", "capacity": null, "type": "admin_office", "tags": ["registrar", "marksheet", "certificate", "migration", "TC", "transcript"] },
+    { "id": "A202", "building_id": "BLD002", "floor": 2, "room_number": "A-202", "name": "Scholarship Office", "capacity": null, "type": "admin_office", "tags": ["scholarship", "stipend", "financial aid", "UP scholarship", "OBC", "SC/ST"] },
+    { "id": "A203", "building_id": "BLD002", "floor": 2, "room_number": "A-203", "name": "Student ID & Records", "capacity": null, "type": "admin_office", "tags": ["ID card", "identity card", "lost ID", "student card", "records"] },
+    { "id": "A301", "building_id": "BLD002", "floor": 3, "room_number": "A-301", "name": "Vice Chancellor's Office", "capacity": null, "type": "admin_office", "tags": ["VC", "vice chancellor", "principal"] },
+    { "id": "A302", "building_id": "BLD002", "floor": 3, "room_number": "A-302", "name": "Dean's Office", "capacity": null, "type": "admin_office", "tags": ["dean", "HOD", "department head"] },
+    { "id": "SE101", "building_id": "BLD003", "floor": 1, "room_number": "SE-101", "name": "Electronics Lab", "capacity": 30, "type": "lab", "tags": ["electronics", "circuits", "ECE"] },
+    { "id": "SE201", "building_id": "BLD003", "floor": 2, "room_number": "SE-201", "name": "Civil Engineering Studio", "capacity": 50, "type": "studio", "tags": ["civil", "structure", "design"] },
+    { "id": "SE301", "building_id": "BLD003", "floor": 3, "room_number": "SE-301", "name": "Mechanical Workshop", "capacity": 40, "type": "workshop", "tags": ["mechanical", "workshop", "tools", "lathe"] },
+    { "id": "SS101", "building_id": "BLD005", "floor": 1, "room_number": "SS-101", "name": "Main Canteen", "capacity": 150, "type": "canteen", "tags": ["food", "canteen", "lunch", "eat", "cafeteria", "tea"] },
+    { "id": "SS102", "building_id": "BLD005", "floor": 1, "room_number": "SS-102", "name": "Medical / Health Center", "capacity": null, "type": "medical", "tags": ["medical", "doctor", "sick", "health", "first aid", "medicine", "nurse"] },
+    { "id": "SS201", "building_id": "BLD005", "floor": 2, "room_number": "SS-201", "name": "Sports Office", "capacity": null, "type": "office", "tags": ["sports", "gym", "game", "cricket", "football", "basketball"] }
+  ],
+
+  "staff": [
+    {
+      "id": "STF001",
+      "name": "Mrs. Sunita Muskan",
+      "role": "Senior Clerk – Fee Counter",
+      "department": "Finance",
+      "room_id": "A101",
+      "building_id": "BLD002",
+      "floor": 1,
+      "phone": "0522-2301101",
+      "email": "fees@lsu.ac.in",
+      "photo_url": "/photos/staff/stf001.jpg",
+      "timing": "Mon–Fri: 10:00 AM – 4:00 PM",
+      "tags": ["fees", "fine", "tuition", "payment", "money", "challan"]
+    },
+    {
+      "id": "STF002",
+      "name": "Mr. Ramesh Gupta",
+      "role": "Registrar",
+      "department": "Administration",
+      "room_id": "A201",
+      "building_id": "BLD002",
+      "floor": 2,
+      "phone": "0522-2301201",
+      "email": "registrar@lsu.ac.in",
+      "photo_url": "/photos/staff/stf002.jpg",
+      "timing": "Mon–Fri: 9:30 AM – 5:00 PM",
+      "tags": ["registrar", "marksheet", "certificate", "migration", "TC", "transcript", "degree"]
+    },
+    {
+      "id": "STF003",
+      "name": "Ms. Priya Verma",
+      "role": "Scholarship Coordinator",
+      "department": "Student Welfare",
+      "room_id": "A202",
+      "building_id": "BLD002",
+      "floor": 2,
+      "phone": "052-2301202",
+      "email": "scholarship@lsu.ac.in",
+      "photo_url": "/photos/staff/stf003.jpg",
+      "timing": "Mon–Sat: 10:00 AM – 3:00 PM",
+      "tags": ["scholarship", "stipend", "UP scholarship", "OBC", "SC/ST", "financial aid"]
+    },
+    {
+      "id": "STF004",
+      "name": "Mr. Anil Srivastava",
+      "role": "Student Records Officer",
+      "department": "Administration",
+      "room_id": "A203",
+      "building_id": "BLD002",
+      "floor": 2,
+      "phone": "0522-2301203",
+      "email": "records@lsu.ac.in",
+      "photo_url": "/photos/staff/stf004.jpg",
+      "timing": "Mon–Fri: 10:00 AM – 4:30 PM",
+      "tags": ["ID card", "identity card", "lost ID", "student card", "records", "enrollment number"]
+    },
+    {
+      "id": "STF005",
+      "name": "Prof. Dr. Kavita Sharma",
+      "role": "Vice Chancellor",
+      "department": "Administration",
+      "room_id": "A301",
+      "building_id": "BLD002",
+      "floor": 3,
+      "phone": "0522-2301301",
+      "email": "vc@lsu.ac.in",
+      "photo_url": "/photos/staff/stf005.jpg",
+      "timing": "By appointment only",
+      "tags": ["VC", "vice chancellor", "complaint", "appeal"]
+    },
+    {
+      "id": "STF006",
+      "name": "Dr. Manoj Pandey",
+      "role": "Dean – Engineering Faculty",
+      "department": "Engineering",
+      "room_id": "A302",
+      "building_id": "BLD002",
+      "floor": 3,
+      "phone": "0522-2301302",
+      "email": "dean.eng@lsu.ac.in",
+      "photo_url": "/photos/staff/stf006.jpg",
+      "timing": "Mon–Fri: 11:00 AM – 3:00 PM",
+      "tags": ["dean", "engineering", "B.Tech", "semester", "back paper"]
+    },
+    {
+      "id": "STF007",
+      "name": "Dr. Neha Tripathi",
+      "role": "Campus Doctor",
+      "department": "Health Center",
+      "room_id": "SS102",
+      "building_id": "BLD005",
+      "floor": 1,
+      "phone": "0522-2305102",
+      "email": "health@lsu.ac.in",
+      "photo_url": "/photos/staff/stf007.jpg",
+      "timing": "Mon–Sat: 9:00 AM – 5:00 PM",
+      "tags": ["medical", "doctor", "sick", "health", "first aid", "medicine", "injury"]
+    },
+    {
+      "id": "STF008",
+      "name": "Mr. Deepak Yadav",
+      "role": "Head Librarian",
+      "department": "Library",
+      "room_id": null,
+      "building_id": "BLD004",
+      "floor": 1,
+      "phone": "0522-2304001",
+      "email": "library@lsu.ac.in",
+      "photo_url": "/photos/staff/stf008.jpg",
+      "timing": "Mon–Sat: 8:00 AM – 8:00 PM",
+      "tags": ["library", "books", "borrow", "return", "library card", "fine", "reading"]
+    },
+    {
+      "id": "STF009",
+      "name": "Mr. Suresh Tiwari",
+      "role": "Boys Hostel Warden",
+      "department": "Hostel",
+      "room_id": null,
+      "building_id": "BLD006",
+      "floor": 1,
+      "phone": "0522-2306001",
+      "email": "warden.boys@lsu.ac.in",
+      "photo_url": "/photos/staff/stf009.jpg",
+      "timing": "Available 24x7 (Office: 9 AM – 6 PM)",
+      "tags": ["hostel", "boys", "warden", "room allotment", "hostel fees", "complaint"]
+    },
+    {
+      "id": "STF010",
+      "name": "Mrs. Rekha Chauhan",
+      "role": "Girls Hostel Warden",
+      "department": "Hostel",
+      "room_id": null,
+      "building_id": "BLD007",
+      "floor": 1,
+      "phone": "0522-2307001",
+      "email": "warden.girls@lsu.ac.in",
+      "photo_url": "/photos/staff/stf010.jpg",
+      "timing": "Available 24x7 (Office: 9 AM – 6 PM)",
+      "tags": ["hostel", "girls", "warden", "room allotment", "hostel fees", "complaint"]
+    }
+  ],
+
+  "query_keyword_map": [
+    { "keywords": ["fees", "tuition", "fine", "payment", "challan", "money", "pay fees"], "destination_room_id": "A101", "staff_id": "STF001", "message": "Go to the Fee Counter, Admin Block, Room A-101, Floor 1." },
+    { "keywords": ["scholarship", "stipend", "financial aid", "UP scholarship", "OBC scholarship", "SC/ST"], "destination_room_id": "A202", "staff_id": "STF003", "message": "Visit the Scholarship Office, Admin Block, Room A-202, Floor 2." },
+    { "keywords": ["ID card", "lost ID", "identity card", "student ID"], "destination_room_id": "A203", "staff_id": "STF004", "message": "Go to Student Records Office, Admin Block, Room A-203, Floor 2." },
+    { "keywords": ["marksheet", "certificate", "TC", "transcript", "migration", "degree"], "destination_room_id": "A201", "staff_id": "STF002", "message": "Visit the Registrar's Office, Admin Block, Room A-201, Floor 2." },
+    { "keywords": ["admission", "enrollment", "new admission", "form"], "destination_room_id": "A102", "staff_id": null, "message": "Visit the Admission Office, Admin Block, Room A-102, Floor 1." },
+    { "keywords": ["library card", "borrow book", "return book", "library fine"], "destination_room_id": null, "staff_id": "STF008", "message": "Go to Central Library, Building 4. The librarian will assist you." },
+    { "keywords": ["medical", "sick", "doctor", "first aid", "injury", "health"], "destination_room_id": "SS102", "staff_id": "STF007", "message": "Visit the Health Center, Student Services Center, Room SS-102, Floor 1." },
+    { "keywords": ["canteen", "food", "eat", "lunch", "cafeteria", "tea"], "destination_room_id": "SS101", "staff_id": null, "message": "Main Canteen is in Student Services Center, Room SS-101, Floor 1." },
+    { "keywords": ["exam hall", "examination", "exam centre", "seating"], "destination_room_id": "R401", "staff_id": null, "message": "Examination Hall is in Main Academic Block, Room 401, Floor 4." },
+    { "keywords": ["boys hostel", "hostel room", "hostel fee", "warden boys"], "destination_room_id": null, "staff_id": "STF009", "message": "Go to Hostel Block A (Boys). The warden's office is on the ground floor." },
+    { "keywords": ["girls hostel", "ladies hostel", "warden girls"], "destination_room_id": null, "staff_id": "STF010", "message": "Go to Hostel Block B (Girls). The warden's office is on the ground floor." }
+  ],
+
+  "navigation_paths": [
+    {
+      "id": "PATH001",
+      "from": "Main Gate",
+      "to": "Admin Block – Fee Counter (A-101)",
+      "distance_meters": 180,
+      "estimated_walk_minutes": 3,
+      "waypoints": [
+        { "instruction": "Enter through Main Gate", "landmark": "Main Gate" },
+        { "instruction": "Walk straight on the central pathway for 100m", "landmark": "Central Fountain" },
+        { "instruction": "Turn left toward the Admin Block signboard", "landmark": "Admin Block Signboard" },
+        { "instruction": "Enter Admin Block from the Front Entrance", "landmark": "Admin Block Entrance" },
+        { "instruction": "Room A-101 is immediately to your right on the ground floor", "landmark": "Fee Counter" }
+      ]
+    },
+    {
+      "id": "PATH002",
+      "from": "Main Gate",
+      "to": "Central Library",
+      "distance_meters": 250,
+      "estimated_walk_minutes": 4,
+      "waypoints": [
+        { "instruction": "Enter through Main Gate", "landmark": "Main Gate" },
+        { "instruction": "Walk straight for 80m", "landmark": "Central Fountain" },
+        { "instruction": "Turn right at the fountain", "landmark": "Library Road" },
+        { "instruction": "Walk 120m, library will be on your left", "landmark": "Central Library" },
+        { "instruction": "Enter through the Library Main Gate", "landmark": "Library Entrance" }
+      ]
+    },
+    {
+      "id": "PATH003",
+      "from": "Main Gate",
+      "to": "Main Academic Block – Lecture Hall A (R101)",
+      "distance_meters": 140,
+      "estimated_walk_minutes": 2,
+      "waypoints": [
+        { "instruction": "Enter through Main Gate", "landmark": "Main Gate" },
+        { "instruction": "Walk straight 140m along the central path", "landmark": "Main Academic Block" },
+        { "instruction": "Enter from the North entrance", "landmark": "MAB North Entrance" },
+        { "instruction": "Lecture Hall A (Room 101) is on Floor 1, first left corridor", "landmark": "Lecture Hall A" }
+      ]
+    },
+    {
+      "id": "PATH004",
+      "from": "Admin Block",
+      "to": "Scholarship Office (A-202)",
+      "distance_meters": 50,
+      "estimated_walk_minutes": 1,
+      "waypoints": [
+        { "instruction": "Enter Admin Block from Front Entrance", "landmark": "Admin Block Entrance" },
+        { "instruction": "Go to the staircase on the right", "landmark": "Admin Staircase" },
+        { "instruction": "Climb to Floor 2", "landmark": "Floor 2 Landing" },
+        { "instruction": "Turn left, Room A-202 is the second door", "landmark": "Scholarship Office" }
+      ]
+    }
+  ],
+
+  "departments": [
+    { "id": "DEPT001", "name": "Computer Science & Engineering", "short": "CSE", "building_id": "BLD003", "hod": "Dr. Rohit Saxena", "hod_email": "hod.cse@lsu.ac.in" },
+    { "id": "DEPT002", "name": "Electronics & Communication", "short": "ECE", "building_id": "BLD003", "hod": "Dr. Alka Mishra", "hod_email": "hod.ece@lsu.ac.in" },
+    { "id": "DEPT003", "name": "Civil Engineering", "short": "CE", "building_id": "BLD003", "hod": "Prof. Vinay Kumar", "hod_email": "hod.ce@lsu.ac.in" },
+    { "id": "DEPT004", "name": "Mechanical Engineering", "short": "ME", "building_id": "BLD003", "hod": "Dr. Sandeep Rai", "hod_email": "hod.me@lsu.ac.in" },
+    { "id": "DEPT005", "name": "Physics", "short": "PHY", "building_id": "BLD001", "hod": "Dr. Leena Joshi", "hod_email": "hod.phy@lsu.ac.in" },
+    { "id": "DEPT006", "name": "Mathematics", "short": "MATH", "building_id": "BLD001", "hod": "Dr. Sanjay Singh", "hod_email": "hod.math@lsu.ac.in" }
+  ],
+
+  "notices": [
+    { "id": "NOT001", "title": "Fee Submission Deadline", "body": "Last date for semester fee submission is 31 March 2026. Late fee of ₹500/week will apply.", "date": "2026-03-10", "target": ["all"], "tags": ["fees", "deadline"] },
+    { "id": "NOT002", "title": "UP Scholarship Form Open", "body": "Students eligible for UP Scholarship (OBC/SC/ST) must submit forms by 15 April 2026 at the Scholarship Office.", "date": "2026-03-12", "target": ["all"], "tags": ["scholarship", "UP scholarship"] },
+    { "id": "NOT003", "title": "Library Card Renewal", "body": "All students must renew their library cards before 5 April 2026. Bring your student ID.", "date": "2026-03-08", "target": ["all"], "tags": ["library", "library card"] },
+    { "id": "NOT004", "title": "End Semester Exam Schedule Released", "body": "Examination schedule for May 2026 semester exams is now available. Check your department notice board.", "date": "2026-03-14", "target": ["students"], "tags": ["exam", "examination", "schedule"] }
+  ]
+}

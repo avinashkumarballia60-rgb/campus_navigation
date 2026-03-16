@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Campus GPS — Chandigarh University</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F4EF;--bg2:#EFEBE3;--sur:#fff;--bdr:#E0D9CF;
+  --tx:#1A1714;--mu:#8C8073;--ac:#C17D3C;--gn:#2D5A3D;--bl:#1E3A5F;--rd:#B8392A;
+  --sh:0 2px 12px rgba(26,23,20,.08);--shlg:0 8px 40px rgba(26,23,20,.15);
+  --r:16px;--rs:10px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 20% 20%,rgba(193,125,60,.07) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 80% 80%,rgba(45,90,61,.06) 0%,transparent 60%);pointer-events:none;z-index:0}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:200;background:rgba(247,244,239,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr);padding:0 20px;display:flex;align-items:center;height:60px;gap:10px}
+.hdr-logo{width:34px;height:34px;background:var(--ac);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.hdr-title{font-family:'Instrument Serif',serif;font-size:17px;font-weight:400}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px}
+.cdot{width:7px;height:7px;border-radius:50%;background:#ccc;transition:background .3s}
+.cdot.on{background:#3fb950}
+.clbl{font-size:11px;color:var(--mu)}
+.hbtn{display:flex;align-items:center;gap:5px;font-size:11px;padding:5px 11px;border-radius:100px;border:1px solid var(--bdr);background:var(--sur);cursor:pointer;color:var(--tx);transition:all .2s;white-space:nowrap;font-family:'DM Sans',sans-serif}
+.hbtn:hover{border-color:var(--ac);color:var(--ac);background:#fef9f5}
+.hbtn.act{background:var(--ac);color:#fff;border-color:var(--ac)}
+
+/* HERO */
+.hero{position:relative;z-index:1;text-align:center;padding:48px 20px 32px}
+.htag{display:inline-flex;align-items:center;gap:6px;background:var(--sur);border:1px solid var(--bdr);border-radius:100px;padding:5px 14px;font-size:12px;color:var(--mu);margin-bottom:18px;font-family:'DM Mono',monospace}
+.hero h1{font-family:'Instrument Serif',serif;font-size:clamp(34px,5.5vw,58px);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+.hero h1 em{font-style:italic;color:var(--ac)}
+.hero>p{font-size:15px;color:var(--mu);max-width:440px;margin:0 auto 28px}
+
+/* SEARCH BAR */
+.sbar-wrap{max-width:640px;margin:0 auto;position:relative}
+.sbar{display:flex;align-items:center;background:var(--sur);border:1.5px solid var(--bdr);border-radius:100px;padding:8px 8px 8px 20px;gap:10px;box-shadow:var(--shlg);transition:all .2s}
+.sbar:focus-within{border-color:var(--ac);box-shadow:0 8px 40px rgba(193,125,60,.2)}
+.sbar-icon{font-size:17px;opacity:.4;flex-shrink:0}
+.sbar input{flex:1;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:15px;color:var(--tx);background:transparent;min-width:0}
+.sbar input::placeholder{color:var(--mu)}
+.vbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--bdr);background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;transition:all .2s;flex-shrink:0}
+.vbtn:hover{background:var(--bg2);border-color:var(--ac)}
+.vbtn.on{background:#fef0e7;border-color:var(--ac);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(193,125,60,.4)}50%{box-shadow:0 0 0 8px transparent}}
+.sbtn{background:var(--ac);color:#fff;border:none;border-radius:100px;padding:10px 22px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;flex-shrink:0}
+.sbtn:hover{background:#a86932}
+.sbtn:disabled{opacity:.5;cursor:not-allowed}
+
+/* AUTOCOMPLETE DROPDOWN */
+.ac-drop{
+  position:absolute;top:calc(100% + 8px);left:0;right:0;
+  background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r);
+  box-shadow:var(--shlg);z-index:500;overflow:hidden;display:none;
+  max-height:320px;overflow-y:auto;
+}
+.ac-drop.open{display:block}
+.ac-grp-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--mu);letter-spacing:.1em;text-transform:uppercase;padding:10px 16px 4px;background:var(--bg2)}
+.ac-row{display:flex;align-items:center;gap:12px;padding:10px 16px;cursor:pointer;transition:background .12s;border-bottom:0.5px solid var(--bdr)}
+.ac-row:last-child{border-bottom:none}
+.ac-row:hover,.ac-row.focus{background:var(--bg2)}
+.ac-row-icon{font-size:15px;width:24px;text-align:center;flex-shrink:0}
+.ac-row-body{flex:1;min-width:0}
+.ac-row-name{font-size:13px;font-weight:500;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-row-sub{font-size:11px;color:var(--mu);font-family:'DM Mono',monospace;margin-top:1px}
+.ac-row-badge{font-size:10px;background:var(--bg2);border:1px solid var(--bdr);border-radius:5px;padding:2px 8px;color:var(--mu);flex-shrink:0}
+.ac-row-badge.room{background:#e3f2fd;border-color:#b3d4f5;color:#1E3A5F}
+.ac-row-badge.help{background:#e8f5e9;border-color:#a5d6a7;color:#2D5A3D}
+.ac-empty{padding:16px;text-align:center;font-size:13px;color:var(--mu)}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:640px;margin:14px auto 0}
+.chip{background:var(--sur);border:1px solid var(--bdr);border-radius:100px;padding:5px 13px;font-size:12px;color:var(--mu);cursor:pointer;transition:all .2s;white-space:nowrap}
+.chip:hover{background:var(--bg2);color:var(--tx);border-color:var(--ac)}
+
+/* FLOATING MAP PANEL */
+.map-panel{
+  position:fixed;right:0;top:60px;
+  width:400px;height:calc(100vh - 60px);
+  background:var(--sur);border-left:1px solid var(--bdr);
+  box-shadow:-4px 0 24px rgba(26,23,20,.1);
+  z-index:150;display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .35s cubic-bezier(.16,1,.3,1);
+}
+.map-panel.open{transform:translateX(0)}
+.mp-hdr{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--bdr);background:var(--bg2);flex-shrink:0}
+.mp-title{font-size:13px;font-weight:500;flex:1}
+.mp-dest{font-size:11px;color:var(--mu);margin-top:1px}
+.mp-close{width:28px;height:28px;border-radius:50%;border:1px solid var(--bdr);background:var(--sur);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;transition:all .2s;flex-shrink:0}
+.mp-close:hover{background:var(--bg);border-color:var(--ac);color:var(--ac)}
+#floatMap{flex:1;min-height:0}
+.mp-controls{padding:10px 14px;border-top:1px solid var(--bdr);display:flex;gap:8px;flex-wrap:wrap;background:var(--bg2);flex-shrink:0}
+.mpbtn{display:flex;align-items:center;gap:5px;padding:7px 12px;border-radius:var(--rs);border:1px solid var(--bdr);background:var(--sur);font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;color:var(--tx);font-family:'DM Sans',sans-serif}
+.mpbtn:hover{border-color:var(--ac);color:var(--ac)}
+.mpbtn.act{background:var(--ac);color:#fff;border-color:var(--ac)}
+.mpbtn.gn{background:var(--gn);color:#fff;border-color:var(--gn)}
+.route-info{display:none;gap:10px;padding:8px 14px;background:#fef9f0;border-top:1px solid #f5ddb5;flex-shrink:0}
+.route-info.show{display:flex}
+.ri-chip{font-size:12px;display:flex;align-items:center;gap:5px;background:var(--sur);border:1px solid var(--bdr);border-radius:7px;padding:5px 10px}
+.ri-chip b{color:var(--tx)}
+/* no-maps fallback */
+.no-maps{padding:24px 20px;text-align:center;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.no-maps-icon{font-size:40px}
+.no-maps p{font-size:13px;color:var(--mu);line-height:1.6;max-width:260px}
+.dest-card{width:100%;background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--rs);padding:14px;text-align:left}
+.dest-card-name{font-size:14px;font-weight:500}
+.dest-card-sub{font-size:11px;color:var(--mu);font-family:'DM Mono',monospace;margin-top:3px}
+.nav-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:11px;background:var(--ac);color:#fff;border:none;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;margin-top:10px;text-decoration:none;transition:background .2s}
+.nav-btn:hover{background:#a86932}
+
+/* LOCATION EDITOR */
+.loc-panel{
+  position:fixed;right:0;top:60px;width:460px;height:calc(100vh - 60px);
+  background:var(--sur);border-left:1px solid var(--bdr);box-shadow:-4px 0 24px rgba(26,23,20,.12);
+  z-index:160;display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .35s cubic-bezier(.16,1,.3,1);overflow-y:auto;
+}
+.loc-panel.open{transform:translateX(0)}
+.lp-hdr{padding:18px 20px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:10px;background:var(--bg2);flex-shrink:0;position:sticky;top:0;z-index:10}
+.lp-hdr h3{font-family:'Instrument Serif',serif;font-size:18px;flex:1}
+.lp-body{padding:20px;display:flex;flex-direction:column;gap:16px}
+.lp-intro{font-size:13px;color:var(--mu);line-height:1.7;background:var(--bg2);border-radius:var(--rs);padding:12px 14px;border:1px solid var(--bdr)}
+.lp-intro code{font-family:'DM Mono',monospace;background:var(--bdr);padding:1px 5px;border-radius:3px;font-size:11px;color:var(--ac)}
+.bld-list{border:1px solid var(--bdr);border-radius:var(--rs);overflow:hidden}
+.bld-row{border-bottom:0.5px solid var(--bdr)}
+.bld-row:last-child{border-bottom:none}
+.bld-top{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;transition:background .15s}
+.bld-top:hover{background:var(--bg2)}
+.bld-row.exp .bld-top{background:#fef9f5}
+.bld-ic{font-size:16px;width:26px;text-align:center}
+.bld-nm{font-size:13px;font-weight:500;flex:1}
+.bld-co{font-size:11px;color:var(--mu);font-family:'DM Mono',monospace}
+.bld-arr{font-size:12px;color:var(--mu);transition:transform .2s}
+.bld-row.exp .bld-arr{transform:rotate(90deg)}
+.bld-form{display:none;padding:12px 14px 14px;background:#fef9f5;border-top:1px solid var(--bdr)}
+.bld-row.exp .bld-form{display:block}
+.ef-row{display:flex;gap:8px;margin-bottom:10px}
+.ef-field{flex:1}
+.ef-lbl{font-size:11px;color:var(--mu);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.ef-inp{width:100%;background:var(--sur);border:1.5px solid var(--bdr);border-radius:8px;color:var(--tx);font-family:'DM Mono',monospace;font-size:12px;padding:8px 10px;outline:none;transition:border-color .2s}
+.ef-inp:focus{border-color:var(--ac)}
+.ef-btns{display:flex;gap:7px;margin-top:4px}
+.ef-btn{flex:1;padding:8px;border-radius:8px;border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s}
+.ef-btn.save{background:var(--ac);color:#fff}
+.ef-btn.save:hover{background:#a86932}
+.ef-btn.test{background:var(--bg2);color:var(--tx);border:1px solid var(--bdr)}
+.ef-btn.test:hover{border-color:var(--ac);color:var(--ac)}
+.ef-btn.gmaps{background:#4285f4;color:#fff}
+.ef-hint{font-size:11px;color:var(--mu);margin-top:8px;line-height:1.6}
+.toast{display:none;background:#e8f5e9;border:1px solid #a5d6a7;border-radius:7px;padding:8px 12px;font-size:12px;color:#2D5A3D;margin-top:8px;text-align:center}
+.toast.show{display:block}
+
+/* MAIN CONTENT */
+.main{max-width:820px;margin:0 auto;padding:0 20px 80px;position:relative;z-index:1;transition:margin-right .35s}
+body.mp-open .main{margin-right:400px}
+
+/* LOADING */
+.ldg{display:none;text-align:center;padding:44px 20px}
+.ldg.show{display:block}
+.ldots{display:inline-flex;gap:6px;margin-bottom:14px}
+.ldots span{width:8px;height:8px;border-radius:50%;background:var(--ac);opacity:.3;animation:dp 1.2s ease-in-out infinite}
+.ldots span:nth-child(2){animation-delay:.2s}
+.ldots span:nth-child(3){animation-delay:.4s}
+@keyframes dp{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+
+/* RESULT CARD */
+.rcard{display:none;background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden;box-shadow:var(--shlg);margin-top:28px;animation:up .35s cubic-bezier(.16,1,.3,1)}
+.rcard.show{display:block}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.rhdr{background:linear-gradient(135deg,var(--bl),var(--gn));padding:20px 24px}
+.rhdr.room-hdr{background:linear-gradient(135deg,#7B341E,var(--ac))}
+.rhdr-top{display:flex;align-items:flex-start;gap:13px}
+.rico{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.rmsg{font-size:15px;font-weight:500;color:#fff;line-height:1.4;margin-bottom:3px}
+.rbld{font-size:12px;color:rgba(255,255,255,.7)}
+.floor-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.2);border-radius:20px;padding:4px 12px;font-size:11px;color:#fff;font-family:'DM Mono',monospace;margin-top:8px}
+.rbody{padding:20px 24px;display:flex;flex-direction:column;gap:16px}
+.slbl{font-family:'DM Mono',monospace;font-size:10px;color:var(--mu);letter-spacing:.1em;text-transform:uppercase;margin-bottom:9px}
+
+/* WALK BAR */
+.wbar{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#fef9f0,#fef3e2);border:1px solid #f5ddb5;border-radius:var(--rs);padding:12px 16px}
+.wt{font-family:'Instrument Serif',serif;font-size:26px;color:var(--ac);font-style:italic;flex-shrink:0}
+
+/* ROOM DETAILS */
+.rcards{display:flex;gap:9px;flex-wrap:wrap}
+.rdet{flex:1;min-width:100px;background:var(--bg);border:1px solid var(--bdr);border-radius:var(--rs);padding:10px 12px}
+.rdl{font-size:10px;color:var(--mu);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
+.rdv{font-size:14px;font-weight:500;margin-top:4px}
+
+/* STAFF */
+.stcard{display:flex;align-items:center;gap:13px;padding:13px;background:var(--bg);border:1px solid var(--bdr);border-radius:var(--rs)}
+.stav{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;flex-shrink:0;font-family:'Instrument Serif',serif}
+.stn{font-size:14px;font-weight:500}
+.str{font-size:12px;color:var(--mu);margin-top:2px}
+.stm{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.stb{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--mu);background:var(--sur);border:1px solid var(--bdr);border-radius:6px;padding:3px 8px}
+.stct{display:flex;flex-direction:column;gap:5px;flex-shrink:0}
+.cbtn{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:8px;font-size:11px;font-weight:500;cursor:pointer;border:none;text-decoration:none;transition:all .2s}
+.cbtn.grn{background:#e8f5e9;color:#2D5A3D}
+.cbtn.bl{background:#e3f2fd;color:#1E3A5F}
+
+/* DIRECTIONS */
+.dlist{display:flex;flex-direction:column}
+.dstep{display:flex;gap:12px;padding:8px 0;position:relative}
+.dstep:not(:last-child)::after{content:'';position:absolute;left:13px;top:34px;width:1px;height:calc(100% - 12px);background:var(--bdr)}
+.dnum{width:27px;height:27px;border-radius:50%;background:var(--bg2);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--mu);flex-shrink:0;position:relative;z-index:1}
+.dins{font-size:13px}
+.dlm{font-size:11px;color:var(--mu);margin-top:2px;font-family:'DM Mono',monospace}
+
+/* NO RESULT */
+.nores{display:none;text-align:center;padding:44px 20px;margin-top:28px;background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r);animation:up .3s ease}
+.nores.show{display:block}
+.nores h3{font-family:'Instrument Serif',serif;font-size:22px;margin-bottom:8px}
+.nores p{color:var(--mu);font-size:14px;margin-bottom:18px}
+.schips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.schip{background:var(--bg2);border:1px solid var(--bdr);border-radius:100px;padding:6px 15px;font-size:12px;cursor:pointer;transition:all .2s}
+.schip:hover{background:var(--ac);color:#fff;border-color:var(--ac)}
+
+/* NOTICES */
+.nsec{margin-top:44px}
+.ntitle{font-family:'Instrument Serif',serif;font-size:22px;margin-bottom:14px}
+.ngrid{display:flex;flex-direction:column;gap:9px}
+.ni{background:var(--sur);border:1px solid var(--bdr);border-left:3px solid var(--ac);border-radius:var(--rs);padding:12px 16px;display:flex;gap:12px;cursor:pointer;transition:box-shadow .2s}
+.ni:hover{box-shadow:var(--sh)}
+.ni.urg{border-left-color:var(--rd)}
+.ni.gn{border-left-color:var(--gn)}
+.ndt{font-size:11px;color:var(--mu);font-family:'DM Mono',monospace;white-space:nowrap;margin-top:2px}
+.ntx{font-size:13px;font-weight:500}
+.nbx{font-size:12px;color:var(--mu);margin-top:3px;line-height:1.5}
+.ntags{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.ntag{font-size:10px;padding:2px 7px;border-radius:100px;background:var(--bg2);color:var(--mu);font-family:'DM Mono',monospace}
+
+/* OVERLAYS */
+.ovl{position:fixed;inset:0;background:rgba(26,23,20,.65);backdrop-filter:blur(8px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:#fff;border-radius:var(--r);padding:30px;max-width:500px;width:100%;box-shadow:0 24px 64px rgba(0,0,0,.28);animation:up .3s ease}
+.modal h2{font-family:'Instrument Serif',serif;font-size:24px;margin-bottom:8px;color:#1A1714}
+.modal p{color:#8C8073;font-size:13px;margin-bottom:16px;line-height:1.6}
+.mta{width:100%;background:#F7F4EF;border:1.5px solid #E0D9CF;border-radius:var(--rs);color:#1A1714;font-family:'DM Mono',monospace;font-size:11px;padding:12px;outline:none;resize:vertical;min-height:150px;line-height:1.7;transition:border-color .2s;margin-bottom:12px;cursor:text;-webkit-user-select:text;user-select:text}
+.mta:focus{border-color:#C17D3C;background:#fff}
+.minp{width:100%;background:#F7F4EF;border:1.5px solid #E0D9CF;border-radius:var(--rs);color:#1A1714;font-family:'DM Mono',monospace;font-size:12px;padding:10px 12px;outline:none;margin-bottom:12px;transition:border-color .2s}
+.minp:focus{border-color:#C17D3C;background:#fff}
+.minp::placeholder{color:#8C8073}
+.mbrow{display:flex;gap:8px}
+.mb{flex:1;padding:11px;border-radius:var(--rs);border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s}
+.mb.pri{background:#C17D3C;color:#fff}
+.mb.pri:hover{background:#a86932}
+.mb.sk{background:#EFEBE3;color:#8C8073}
+.mb.sk:hover{background:#E0D9CF}
+.merr{color:#B8392A;font-size:12px;margin-bottom:10px;display:none}
+.merr.show{display:block}
+.msteps{background:#F7F4EF;border-radius:var(--rs);padding:12px 14px;margin-bottom:14px;font-size:12px;color:#8C8073;line-height:1.9;border:1px solid #E0D9CF}
+.msteps b{color:#1A1714}
+.msteps code{font-family:'DM Mono',monospace;background:#E0D9CD;padding:1px 5px;border-radius:3px;font-size:10px;color:#C17D3C}
+
+@media(max-width:900px){
+  .map-panel,.loc-panel{width:100%;top:auto;bottom:0;height:65vh;border-left:none;border-top:1px solid var(--bdr);border-radius:var(--r) var(--r) 0 0;transform:translateY(100%)}
+  .map-panel.open,.loc-panel.open{transform:translateY(0)}
+  body.mp-open .main{margin-right:0}
+}
+@media(max-width:600px){
+  .rhdr{padding:16px 18px}
+  .rbody{padding:16px 18px}
+  .stcard{flex-direction:column}
+  .stct{flex-direction:row}
+  .hbtn span{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Firebase Overlay -->
+<div class="ovl" id="ovl1">
+  <div class="modal">
+    <h2>Connect to Firebase</h2>
+    <p>Your config is pre-filled. Click <b style="color:#1A1714">Connect</b> to launch!</p>
+    <div class="merr" id="ferr">Could not parse config. Paste only the { } block.</div>
+    <textarea class="mta" id="fcfg">{
+  apiKey: "AIzaSyDylc34eM-tH4-BjsWdVFLDP1DuHNVC8Qo",
+  authDomain: "campus-gps-lsu.firebaseapp.com",
+  projectId: "campus-gps-lsu",
+  storageBucket: "campus-gps-lsu.firebasestorage.app",
+  messagingSenderId: "454880914994",
+  appId: "1:454880914994:web:ba15f1773a25423a68162b"
+}</textarea>
+    <button class="mb pri" style="width:100%;padding:13px;font-size:15px" onclick="connectFB()">Connect → Launch Campus GPS</button>
+  </div>
+</div>
+
+<!-- Google Maps Overlay -->
+<div class="ovl" id="ovl2" style="display:none">
+  <div class="modal">
+    <h2>🗺️ Add Google Maps</h2>
+    <p>Paste your API key for live maps + routing. Or skip to use the "Open in Google Maps" link.</p>
+    <div class="msteps">
+      <b>Get FREE API key (5 min):</b><br>
+      1. Go to <code>console.cloud.google.com</code> → New project<br>
+      2. APIs &amp; Services → Library → search <code>Maps JavaScript API</code> → Enable<br>
+      3. Library → search <code>Directions API</code> → Enable<br>
+      4. Credentials → Create Credentials → API Key → Copy
+    </div>
+    <input class="minp" id="mkey" placeholder="Paste your API key: AIzaSy..."/>
+    <div class="merr" id="merr2">Key must start with AIzaSy...</div>
+    <div class="mbrow">
+      <button class="mb sk" onclick="skipMaps()">Skip for now</button>
+      <button class="mb pri" onclick="enableMaps()">Enable Maps →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Map Panel -->
+<div class="map-panel" id="mapPanel">
+  <div class="mp-hdr">
+    <div>
+      <div class="mp-title">🗺️ Campus Map</div>
+      <div class="mp-dest" id="mpDest">Search something to see route</div>
+    </div>
+    <div class="mp-close" onclick="closeMap()">✕</div>
+  </div>
+  <div id="floatMap" style="flex:1;display:none"></div>
+  <div class="no-maps" id="noMaps">
+    <div class="no-maps-icon">🗺️</div>
+    <p>Add a Google Maps API key to see live maps and routes.</p>
+    <button class="sbtn" style="width:100%;padding:10px" onclick="document.getElementById('ovl2').style.display='flex'">+ Add Maps API Key</button>
+    <div class="dest-card" id="destCard" style="display:none">
+      <div class="dest-card-name" id="destCardName">—</div>
+      <div class="dest-card-sub" id="destCardSub">—</div>
+      <a class="nav-btn" id="destNavLink" href="#" target="_blank">↗ Open Navigation in Google Maps</a>
+    </div>
+  </div>
+  <div class="route-info" id="routeInfo">
+    <div class="ri-chip">🕐 <b id="rDur">—</b><span style="color:var(--mu)">time</span></div>
+    <div class="ri-chip">📏 <b id="rDist">—</b><span style="color:var(--mu)">distance</span></div>
+  </div>
+  <div class="mp-controls">
+    <button class="mpbtn act" id="bwalk" onclick="showRoute('WALKING')">🚶 Walking</button>
+    <button class="mpbtn" id="bdrive" onclick="showRoute('DRIVING')">🚗 Driving</button>
+    <button class="mpbtn gn" onclick="openInMaps()">↗ Google Maps</button>
+  </div>
+</div>
+
+<!-- Location Editor Panel -->
+<div class="loc-panel" id="locPanel">
+  <div class="lp-hdr">
+    <h3>📍 Edit Building Locations</h3>
+    <div class="mp-close" onclick="closeLocPanel()">✕</div>
+  </div>
+  <div class="lp-body">
+    <div class="lp-intro">
+      To find exact coordinates for a building:<br>
+      1. Open <code>maps.google.com</code><br>
+      2. Search your university building<br>
+      3. Right-click on it → coordinates appear at top<br>
+      4. Copy the numbers and paste below
+    </div>
+    <div>
+      <div class="slbl">Campus buildings</div>
+      <div class="bld-list" id="bldList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-logo">🗺️</div>
+  <span class="hdr-title">Campus GPS</span>
+  <div class="hdr-r">
+    <span class="cdot" id="cdot"></span>
+    <span class="clbl" id="clbl">Connecting...</span>
+    <button class="hbtn" id="mapBtn" onclick="toggleMap()">🗺️ <span>Map</span></button>
+    <button class="hbtn" onclick="openLocPanel()">📍 <span>Edit Locations</span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="htag">🏛️ Chandigarh University</div>
+  <h1>Where do you<br>need to <em>go?</em></h1>
+  <p>Type your problem or room number — we'll navigate you there.</p>
+  <div class="sbar-wrap">
+    <div class="sbar">
+      <span class="sbar-icon">🔍</span>
+      <input id="searchInput" type="text"
+        placeholder="Type problem or room number (e.g. 401, fees, A-202)..."
+        autocomplete="off"
+        oninput="onSearchInput(this.value)"
+        onfocus="onSearchInput(this.value)"
+        onblur="setTimeout(closeDropdown, 200)"
+        onkeydown="onSearchKey(event)"/>
+      <button class="vbtn" id="vbtn" onclick="startVoice()">🎙️</button>
+      <button class="sbtn" id="searchBtn" onclick="doSearch()">Search</button>
+    </div>
+    <div class="ac-drop" id="acDrop"></div>
+  </div>
+  <div class="chips">
+    <div class="chip" onclick="quickSearch('fees')">💰 Pay Fees</div>
+    <div class="chip" onclick="quickSearch('scholarship')">🎓 Scholarship</div>
+    <div class="chip" onclick="quickSearch('ID card')">🪪 Lost ID Card</div>
+    <div class="chip" onclick="quickSearch('medical')">🏥 Medical</div>
+    <div class="chip" onclick="quickSearch('marksheet')">📄 Marksheet</div>
+    <div class="chip" onclick="quickSearch('canteen')">🍽️ Canteen</div>
+    <div class="chip" onclick="quickSearch('hostel')">🏠 Hostel</div>
+    <div class="chip" onclick="quickSearch('exam')">📝 Exam Hall</div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="main" id="mainContent">
+  <div class="ldg" id="ldg">
+    <div class="ldots"><span></span><span></span><span></span></div>
+    <p>Searching campus database...</p>
+  </div>
+
+  <!-- Result Card -->
+  <div class="rcard" id="rcard">
+    <div class="rhdr" id="rhdr">
+      <div class="rhdr-top">
+        <div class="rico" id="rico">📍</div>
+        <div>
+          <div class="rmsg" id="rmsg">—</div>
+          <div class="rbld" id="rbld">—</div>
+        </div>
+      </div>
+      <div class="floor-pill" id="floorPill" style="display:none">—</div>
+    </div>
+    <div class="rbody">
+      <!-- Walk bar -->
+      <div class="wbar" id="wbar" style="display:none">
+        <span style="font-size:22px">🚶</span>
+        <div style="flex:1">
+          <div style="font-size:14px;font-weight:500">Walking from Main Gate</div>
+          <div style="font-size:12px;color:var(--mu);margin-top:2px" id="wdesc">—</div>
+        </div>
+        <div class="wt" id="wt">—</div>
+      </div>
+      <!-- Room details -->
+      <div id="roomSec" style="display:none">
+        <div class="slbl">Room details</div>
+        <div class="rcards">
+          <div class="rdet"><div class="rdl">Room No.</div><div class="rdv" id="roomNo">—</div></div>
+          <div class="rdet"><div class="rdl">Floor</div><div class="rdv" id="roomFl">—</div></div>
+          <div class="rdet"><div class="rdl">Building</div><div class="rdv" id="roomBld">—</div></div>
+          <div class="rdet" id="capDiv" style="display:none"><div class="rdl">Capacity</div><div class="rdv" id="roomCap">—</div></div>
+        </div>
+      </div>
+      <!-- Staff -->
+      <div id="staffSec" style="display:none">
+        <div class="slbl">Who to meet</div>
+        <div class="stcard">
+          <div class="stav" id="stAv">?</div>
+          <div style="flex:1;min-width:0">
+            <div class="stn" id="stName">—</div>
+            <div class="str" id="stRole">—</div>
+            <div class="stm">
+              <span class="stb" id="stTime">🕐 —</span>
+              <span class="stb" id="stRoom">📍 —</span>
+            </div>
+          </div>
+          <div class="stct" id="stContact"></div>
+        </div>
+      </div>
+      <!-- Directions -->
+      <div id="dirSec" style="display:none">
+        <div class="slbl">Step-by-step directions</div>
+        <div class="dlist" id="dirList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- No result -->
+  <div class="nores" id="nores">
+    <div style="font-size:38px;margin-bottom:10px">🤔</div>
+    <h3>Hmm, couldn't find that</h3>
+    <p>Try a room number like <b>101</b>, <b>A-202</b>, or a keyword:</p>
+    <div class="schips">
+      <div class="schip" onclick="quickSearch('fees')">Fees</div>
+      <div class="schip" onclick="quickSearch('scholarship')">Scholarship</div>
+      <div class="schip" onclick="quickSearch('ID card')">ID Card</div>
+      <div class="schip" onclick="quickSearch('medical')">Medical</div>
+      <div class="schip" onclick="quickSearch('library')">Library</div>
+      <div class="schip" onclick="quickSearch('hostel')">Hostel</div>
+      <div class="schip" onclick="quickSearch('marksheet')">Marksheet</div>
+      <div class="schip" onclick="quickSearch('canteen')">Canteen</div>
+    </div>
+  </div>
+
+  <!-- Notices -->
+  <div class="nsec" id="nsec" style="display:none">
+    <div class="ntitle">📢 Campus Notices</div>
+    <div class="ngrid" id="ngrid"></div>
+  </div>
+</main>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+<script>
+// ═══════════════════════════════════════════════════
+//  GLOBALS
+// ═══════════════════════════════════════════════════
+var db = null;
+var allRooms = [];       // all rooms from Firestore
+var allKeywords = [];    // all keyword mappings
+var allPaths = [];       // all nav paths
+var mapsLoaded = false;
+var mapsKey = null;
+var gmap = null;
+var dirSvc = null;
+var dirRend = null;
+var destCoord = null;
+var acFocusIdx = -1;
+var mapIsOpen = false;
+
+// GATE = starting point for all routes
+var GATE = {lat: 26.8472, lng: 80.9463};
+
+// Building data — load saved coords from localStorage
+var DEFAULT_BLDG = {
+  BLD001:{lat:26.8470,lng:80.9465,dist:30, mins:1, name:'Main Academic Block',        icon:'🎓'},
+  BLD002:{lat:26.8465,lng:80.9460,dist:83, mins:2, name:'Administration Block',        icon:'🏛️'},
+  BLD003:{lat:26.8475,lng:80.9470,dist:77, mins:1, name:'Science & Engineering Block', icon:'🔬'},
+  BLD004:{lat:26.8462,lng:80.9468,dist:122,mins:2, name:'Central Library',             icon:'📚'},
+  BLD005:{lat:26.8460,lng:80.9463,dist:133,mins:2, name:'Student Services Center',     icon:'🍽️'},
+  BLD006:{lat:26.8480,lng:80.9455,dist:119,mins:2, name:'Hostel Block A (Boys)',        icon:'🏠'},
+  BLD007:{lat:26.8478,lng:80.9452,dist:128,mins:2, name:'Hostel Block B (Girls)',       icon:'🏠'}
+};
+
+var BLDG = JSON.parse(JSON.stringify(DEFAULT_BLDG));
+try {
+  var saved = localStorage.getItem('campusBldg');
+  if (saved) {
+    var sp = JSON.parse(saved);
+    Object.keys(sp).forEach(function(id) {
+      if (BLDG[id]) { BLDG[id].lat = sp[id].lat; BLDG[id].lng = sp[id].lng; BLDG[id].dist = sp[id].dist; BLDG[id].mins = sp[id].mins; }
+    });
+  }
+} catch(e) {}
+
+// Room type icons
+var ROOM_ICONS = {lecture_hall:'🎓',computer_lab:'💻',lab:'🔬',admin_office:'🏢',canteen:'🍽️',medical:'🏥',exam_hall:'📝',workshop:'🔧',studio:'🎨',seminar:'💬',office:'🏢',drawing_hall:'✏️'};
+
+// Avatar colors
+var AVC = [{bg:'#fef3e2',c:'#a86932'},{bg:'#e8f5e9',c:'#2D5A3D'},{bg:'#e3f2fd',c:'#1E3A5F'},{bg:'#fce4ec',c:'#b5294e'},{bg:'#f3e5f5',c:'#7b1fa2'},{bg:'#e0f7fa',c:'#00796b'}];
+function avatarColor(n) { var h=0; for(var i=0;i<n.length;i++) h=n.charCodeAt(i)+((h<<5)-h); return AVC[Math.abs(h)%AVC.length]; }
+function initials(n) { return n.split(' ').filter(function(w){return w.length>1&&!/^(Mr|Mrs|Ms|Dr|Prof)\.?$/i.test(w)}).slice(0,2).map(function(w){return w[0].toUpperCase()}).join(''); }
+
+// ═══════════════════════════════════════════════════
+//  FIREBASE CONNECT
+// ═══════════════════════════════════════════════════
+function parseCfg(raw) {
+  try {
+    var c = raw.trim().replace(/^const\s+\w+\s*=\s*/,'').replace(/;?\s*$/,'').replace(/\/\/[^\n]*/g,'');
+    c = c.replace(/([{,]\s*)([a-zA-Z_]\w*)\s*:/g,'$1"$2":');
+    return JSON.parse(c);
+  } catch(e) { return null; }
+}
+
+function connectFB() {
+  var raw = document.getElementById('fcfg').value.trim();
+  var cfg = parseCfg(raw);
+  var err = document.getElementById('ferr');
+  if (!cfg || !cfg.projectId) { err.classList.add('show'); return; }
+  err.classList.remove('show');
+  try {
+    if (!firebase.apps.length) firebase.initializeApp(cfg);
+    db = firebase.firestore();
+    document.getElementById('ovl1').style.display = 'none';
+    document.getElementById('ovl2').style.display = 'flex';
+    document.getElementById('cdot').className = 'cdot on';
+    document.getElementById('clbl').textContent = cfg.projectId;
+    preloadData();
+  } catch(e) {
+    err.textContent = 'Error: ' + e.message;
+    err.classList.add('show');
+  }
+}
+
+// Preload all data for instant search
+function preloadData() {
+  db.collection('rooms').get().then(function(snap) {
+    allRooms = snap.docs.map(function(d) { return Object.assign({id:d.id}, d.data()); });
+  });
+  db.collection('query_keyword_map').get().then(function(snap) {
+    allKeywords = snap.docs.map(function(d) { return Object.assign({id:d.id}, d.data()); });
+  });
+  db.collection('navigation_paths').get().then(function(snap) {
+    allPaths = snap.docs.map(function(d) { return Object.assign({id:d.id}, d.data()); });
+  });
+  loadNotices();
+}
+
+// ═══════════════════════════════════════════════════
+//  GOOGLE MAPS
+// ═══════════════════════════════════════════════════
+function enableMaps() {
+  var k = document.getElementById('mkey').value.trim();
+  var err = document.getElementById('merr2');
+  if (!k || !k.startsWith('AIza')) { err.classList.add('show'); return; }
+  err.classList.remove('show');
+  mapsKey = k;
+  document.getElementById('ovl2').style.display = 'none';
+  var s = document.createElement('script');
+  s.src = 'https://maps.googleapis.com/maps/api/js?key=' + k + '&callback=initGMap';
+  s.async = true; s.defer = true;
+  s.onerror = function() {
+    alert('Maps API failed. Check your key and make sure Maps JavaScript API + Directions API are enabled in Google Cloud Console.');
+    mapsKey = null;
+  };
+  document.head.appendChild(s);
+}
+
+function skipMaps() {
+  document.getElementById('ovl2').style.display = 'none';
+}
+
+window.initGMap = function() {
+  mapsLoaded = true;
+  var el = document.getElementById('floatMap');
+  el.style.display = 'block';
+  document.getElementById('noMaps').style.display = 'none';
+  gmap = new google.maps.Map(el, {
+    center: {lat:26.8467, lng:80.9462}, zoom: 17,
+    mapTypeControl: false, streetViewControl: false,
+    styles: [{featureType:'poi',stylers:[{visibility:'off'}]},{featureType:'transit',stylers:[{visibility:'off'}]}]
+  });
+  dirSvc = new google.maps.DirectionsService();
+  dirRend = new google.maps.DirectionsRenderer({
+    map: gmap,
+    polylineOptions: {strokeColor:'#C17D3C', strokeWeight:5, strokeOpacity:.85}
+  });
+  // Add all building markers
+  Object.keys(BLDG).forEach(function(id) {
+    var b = BLDG[id];
+    var marker = new google.maps.Marker({
+      position: {lat:b.lat, lng:b.lng}, map: gmap, title: b.name,
+      label: {text: b.icon, fontSize:'15px'},
+      icon: {path:google.maps.SymbolPath.CIRCLE, scale:16, fillColor:'#fff', fillOpacity:1, strokeColor:'#C17D3C', strokeWeight:2}
+    });
+    var iw = new google.maps.InfoWindow({
+      content: '<div style="font-family:sans-serif;padding:4px 6px"><b style="font-size:13px">' + b.name + '</b><br><small style="color:#666">' + b.dist + 'm · ' + b.mins + ' min walk</small></div>'
+    });
+    marker.addListener('click', function() { iw.open(gmap, marker); });
+  });
+  if (destCoord) showRoute('WALKING');
+};
+
+function showRoute(mode) {
+  if (!mapsLoaded || !destCoord) return;
+  document.getElementById('bwalk').classList.toggle('act', mode === 'WALKING');
+  document.getElementById('bdrive').classList.toggle('act', mode === 'DRIVING');
+  dirRend.setDirections({routes:[]});
+  dirSvc.route({
+    origin: GATE, destination: destCoord,
+    travelMode: google.maps.TravelMode[mode]
+  }, function(res, st) {
+    if (st === 'OK') {
+      dirRend.setDirections(res);
+      var leg = res.routes[0].legs[0];
+      document.getElementById('rDur').textContent = leg.duration.text;
+      document.getElementById('rDist').textContent = leg.distance.text;
+      document.getElementById('routeInfo').classList.add('show');
+    }
+  });
+}
+
+function openInMaps() {
+  if (!destCoord) return;
+  window.open('https://www.google.com/maps/dir/' + GATE.lat + ',' + GATE.lng + '/' + destCoord.lat + ',' + destCoord.lng, '_blank');
+}
+
+// ═══════════════════════════════════════════════════
+//  MAP PANEL TOGGLE
+// ═══════════════════════════════════════════════════
+function toggleMap() {
+  mapIsOpen = !mapIsOpen;
+  document.getElementById('mapPanel').classList.toggle('open', mapIsOpen);
+  document.body.classList.toggle('mp-open', mapIsOpen);
+  document.getElementById('mapBtn').classList.toggle('act', mapIsOpen);
+  if (mapIsOpen && mapsLoaded && gmap) {
+    setTimeout(function() {
+      google.maps.event.trigger(gmap, 'resize');
+      if (destCoord) gmap.panTo(destCoord);
+    }, 350);
+  }
+}
+
+function closeMap() {
+  mapIsOpen = false;
+  document.getElementById('mapPanel').classList.remove('open');
+  document.body.classList.remove('mp-open');
+  document.getElementById('mapBtn').classList.remove('act');
+}
+
+function openMapPanel() {
+  if (!mapIsOpen) toggleMap();
+}
+
+function updateMapPanel(bld, bldName, room) {
+  var roomStr = room ? ' · Room ' + (room.room_number || '') : '';
+  document.getElementById('mpDest').textContent = '→ ' + bldName + roomStr;
+  document.getElementById('routeInfo').classList.remove('show');
+
+  if (mapsLoaded && bld) {
+    openMapPanel();
+    setTimeout(function() {
+      gmap.panTo({lat:bld.lat, lng:bld.lng});
+      gmap.setZoom(18);
+      showRoute('WALKING');
+    }, 400);
+  } else if (bld) {
+    // No API key — show static fallback
+    openMapPanel();
+    document.getElementById('noMaps').style.display = 'flex';
+    document.getElementById('floatMap').style.display = 'none';
+    document.getElementById('destCard').style.display = 'block';
+    document.getElementById('destCardName').textContent = bldName + roomStr;
+    document.getElementById('destCardSub').textContent = bld.lat + ', ' + bld.lng;
+    document.getElementById('destNavLink').href = 'https://www.google.com/maps/dir/' + GATE.lat + ',' + GATE.lng + '/' + bld.lat + ',' + bld.lng;
+  }
+}
+
+// ═══════════════════════════════════════════════════
+//  LOCATION EDITOR
+// ═══════════════════════════════════════════════════
+function openLocPanel() {
+  buildLocEditor();
+  document.getElementById('locPanel').classList.add('open');
+}
+function closeLocPanel() {
+  document.getElementById('locPanel').classList.remove('open');
+}
+
+function buildLocEditor() {
+  var list = document.getElementById('bldList');
+  list.innerHTML = '';
+  Object.keys(BLDG).forEach(function(id) {
+    var b = BLDG[id];
+    var row = document.createElement('div');
+    row.className = 'bld-row';
+    row.id = 'brow-' + id;
+    row.innerHTML =
+      '<div class="bld-top" onclick="toggleBldRow(\'' + id + '\')">' +
+        '<span class="bld-ic">' + b.icon + '</span>' +
+        '<div style="flex:1"><div class="bld-nm">' + b.name + '</div>' +
+        '<div class="bld-co" id="bco-' + id + '">' + b.lat + ', ' + b.lng + '</div></div>' +
+        '<span class="bld-arr">›</span>' +
+      '</div>' +
+      '<div class="bld-form">' +
+        '<div class="ef-row">' +
+          '<div class="ef-field"><div class="ef-lbl">Latitude</div><input class="ef-inp" id="lat-' + id + '" value="' + b.lat + '" type="number" step="0.0001"/></div>' +
+          '<div class="ef-field"><div class="ef-lbl">Longitude</div><input class="ef-inp" id="lng-' + id + '" value="' + b.lng + '" type="number" step="0.0001"/></div>' +
+        '</div>' +
+        '<div class="ef-btns">' +
+          '<button class="ef-btn test" onclick="testBldLocation(\'' + id + '\')">🔍 Preview</button>' +
+          '<button class="ef-btn gmaps" onclick="openBldInMaps(\'' + id + '\')">Open in Maps</button>' +
+          '<button class="ef-btn save" onclick="saveBldLocation(\'' + id + '\')">💾 Save</button>' +
+        '</div>' +
+        '<div class="ef-hint">Right-click on Google Maps → copy coordinates → paste above</div>' +
+        '<div class="toast" id="toast-' + id + '">✅ Location saved!</div>' +
+      '</div>';
+    list.appendChild(row);
+  });
+}
+
+function toggleBldRow(id) {
+  var row = document.getElementById('brow-' + id);
+  var wasOpen = row.classList.contains('exp');
+  document.querySelectorAll('.bld-row').forEach(function(r) { r.classList.remove('exp'); });
+  if (!wasOpen) row.classList.add('exp');
+}
+
+function testBldLocation(id) {
+  var lat = parseFloat(document.getElementById('lat-' + id).value);
+  var lng = parseFloat(document.getElementById('lng-' + id).value);
+  if (isNaN(lat) || isNaN(lng)) { alert('Enter valid coordinates.'); return; }
+  destCoord = {lat:lat, lng:lng};
+  closeLocPanel();
+  openMapPanel();
+  if (mapsLoaded && gmap) {
+    setTimeout(function() {
+      gmap.panTo({lat:lat, lng:lng}); gmap.setZoom(18);
+      new google.maps.Marker({
+        position:{lat:lat,lng:lng}, map:gmap,
+        animation:google.maps.Animation.DROP,
+        title:'Testing: ' + BLDG[id].name
+      });
+    }, 400);
+  }
+}
+
+function openBldInMaps(id) {
+  var lat = parseFloat(document.getElementById('lat-' + id).value) || BLDG[id].lat;
+  var lng = parseFloat(document.getElementById('lng-' + id).value) || BLDG[id].lng;
+  window.open('https://www.google.com/maps?q=' + lat + ',' + lng + '&z=18', '_blank');
+}
+
+async function saveBldLocation(id) {
+  var lat = parseFloat(document.getElementById('lat-' + id).value);
+  var lng = parseFloat(document.getElementById('lng-' + id).value);
+  if (isNaN(lat) || isNaN(lng)) { alert('Enter valid lat/lng.'); return; }
+  BLDG[id].lat = lat; BLDG[id].lng = lng;
+  var R=6371000, p=Math.PI/180;
+  var a=0.5-Math.cos((lat-GATE.lat)*p)/2+Math.cos(GATE.lat*p)*Math.cos(lat*p)*(1-Math.cos((lng-GATE.lng)*p))/2;
+  BLDG[id].dist = Math.round(2*R*Math.asin(Math.sqrt(a)));
+  BLDG[id].mins = Math.max(1, Math.round(BLDG[id].dist / 80));
+  var toSave = {};
+  Object.keys(BLDG).forEach(function(k) { toSave[k] = {lat:BLDG[k].lat, lng:BLDG[k].lng, dist:BLDG[k].dist, mins:BLDG[k].mins}; });
+  localStorage.setItem('campusBldg', JSON.stringify(toSave));
+  if (db) {
+    try { await db.collection('buildings').doc(id).update({'coordinates.lat':lat,'coordinates.lng':lng}); } catch(e) {}
+  }
+  document.getElementById('bco-' + id).textContent = lat + ', ' + lng;
+  var t = document.getElementById('toast-' + id);
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 3000);
+}
+
+// ═══════════════════════════════════════════════════
+//  NOTICES
+// ═══════════════════════════════════════════════════
+function loadNotices() {
+  db.collection('notices').get().then(function(snap) {
+    var items = snap.docs.map(function(d) { return Object.assign({id:d.id}, d.data()); });
+    items.sort(function(a,b) { return (b.date||'').localeCompare(a.date||''); });
+    if (!items.length) return;
+    var g = document.getElementById('ngrid');
+    g.innerHTML = '';
+    items.forEach(function(n) {
+      var cls = (n.tags&&(n.tags.includes('fees')||n.tags.includes('deadline'))) ? 'ni urg' : (n.tags&&n.tags.includes('scholarship')) ? 'ni gn' : 'ni';
+      var tags = (n.tags||[]).map(function(t) { return '<span class="ntag">' + t + '</span>'; }).join('');
+      g.innerHTML += '<div class="' + cls + '" onclick="quickSearch(\'' + (n.tags&&n.tags[0]||'') + '\')">' +
+        '<div style="flex:1"><div class="ntx">' + (n.title||'') + '</div><div class="nbx">' + (n.body||'') + '</div><div class="ntags">' + tags + '</div></div>' +
+        '<div class="ndt">' + (n.date||'') + '</div></div>';
+    });
+    document.getElementById('nsec').style.display = 'block';
+  }).catch(function(){});
+}
+
+// ═══════════════════════════════════════════════════
+//  AUTOCOMPLETE
+// ═══════════════════════════════════════════════════
+function onSearchInput(val) {
+  var q = val.trim();
+  if (!q || !db) { closeDropdown(); return; }
+  var ql = q.toLowerCase();
+  var drop = document.getElementById('acDrop');
+  var html = '';
+  var count = 0;
+
+  // Room matches — by room_number, name, or id
+  var roomMatches = allRooms.filter(function(r) {
+    var rn = (r.room_number||'').toLowerCase();
+    var rname = (r.name||'').toLowerCase();
+    var rid = (r.id||'').toLowerCase();
+    var qclean = ql.replace(/^room\s*/i,'');
+    return rn === qclean || rn.startsWith(qclean) || rname.includes(ql) || rid.includes(ql) || rn.includes(ql);
+  }).slice(0, 6);
+
+  if (roomMatches.length) {
+    html += '<div class="ac-grp-label">🚪 Rooms</div>';
+    roomMatches.forEach(function(r) {
+      var bld = BLDG[r.building_id];
+      var ic = ROOM_ICONS[r.type] || '🚪';
+      html += '<div class="ac-row" data-room="' + r.id + '" onclick="doRoomSearch(\'' + r.id + '\')">' +
+        '<span class="ac-row-icon">' + ic + '</span>' +
+        '<div class="ac-row-body">' +
+          '<div class="ac-row-name">' + r.name + '</div>' +
+          '<div class="ac-row-sub">Room ' + r.room_number + ' · Floor ' + r.floor + (bld ? ' · ' + bld.name : '') + '</div>' +
+        '</div>' +
+        '<span class="ac-row-badge room">Room</span>' +
+      '</div>';
+      count++;
+    });
+  }
+
+  // Keyword / problem matches
+  var kwMatches = allKeywords.filter(function(e) {
+    return (e.keywords||[]).some(function(kw) {
+      return kw.toLowerCase().includes(ql) || ql.includes(kw.toLowerCase());
+    });
+  }).slice(0, 4);
+
+  if (kwMatches.length) {
+    html += '<div class="ac-grp-label">🔍 Problems</div>';
+    kwMatches.forEach(function(e) {
+      var kws = (e.keywords||[]).slice(0,3).join(', ');
+      html += '<div class="ac-row" onclick="quickSearch(\'' + (e.keywords&&e.keywords[0]||'') + '\')">' +
+        '<span class="ac-row-icon">🔍</span>' +
+        '<div class="ac-row-body">' +
+          '<div class="ac-row-name">' + (e.message||kws) + '</div>' +
+          '<div class="ac-row-sub">' + kws + '</div>' +
+        '</div>' +
+        '<span class="ac-row-badge help">Help</span>' +
+      '</div>';
+      count++;
+    });
+  }
+
+  if (!html) html = '<div class="ac-empty">No results for "' + q + '"</div>';
+  drop.innerHTML = html;
+  drop.classList.add('open');
+  acFocusIdx = -1;
+}
+
+function closeDropdown() {
+  document.getElementById('acDrop').classList.remove('open');
+  acFocusIdx = -1;
+}
+
+function onSearchKey(e) {
+  var drop = document.getElementById('acDrop');
+  var rows = drop.querySelectorAll('.ac-row');
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    acFocusIdx = Math.min(acFocusIdx + 1, rows.length - 1);
+    rows.forEach(function(r,i) { r.classList.toggle('focus', i===acFocusIdx); });
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    acFocusIdx = Math.max(acFocusIdx - 1, -1);
+    rows.forEach(function(r,i) { r.classList.toggle('focus', i===acFocusIdx); });
+  } else if (e.key === 'Escape') {
+    closeDropdown();
+  } else if (e.key === 'Enter') {
+    if (acFocusIdx >= 0 && rows[acFocusIdx]) {
+      rows[acFocusIdx].click();
+    } else {
+      closeDropdown();
+      doSearch();
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════
+//  SEARCH ENTRY POINTS
+// ═══════════════════════════════════════════════════
+function quickSearch(term) {
+  document.getElementById('searchInput').value = term;
+  closeDropdown();
+  doSearch();
+  window.scrollTo({top:200, behavior:'smooth'});
+}
+
+function startVoice() {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert('Voice search only works in Chrome.'); return; }
+  var r = new SR(); r.lang = 'en-IN'; r.interimResults = false;
+  var b = document.getElementById('vbtn');
+  b.classList.add('on'); b.textContent = '🔴';
+  r.onresult = function(e) { document.getElementById('searchInput').value = e.results[0][0].transcript; doSearch(); };
+  r.onend = function() { b.classList.remove('on'); b.textContent = '🎙️'; };
+  r.onerror = function() { b.classList.remove('on'); b.textContent = '🎙️'; };
+  r.start();
+}
+
+// ═══════════════════════════════════════════════════
+//  ROOM NUMBER SEARCH
+// ═══════════════════════════════════════════════════
+function findRoomByQuery(q) {
+  if (!allRooms.length) return null;
+  var clean = q.trim().toLowerCase().replace(/^room\s*/i, '');
+  return allRooms.find(function(r) {
+    var rn = (r.room_number||'').toLowerCase();
+    return rn === clean || r.id.toLowerCase() === clean || rn.replace(/-/g,'') === clean.replace(/-/g,'');
+  }) || null;
+}
+
+function doRoomSearch(roomId) {
+  closeDropdown();
+  var room = allRooms.find(function(r) { return r.id === roomId; });
+  if (!room) return;
+  document.getElementById('searchInput').value = 'Room ' + room.room_number;
+  renderRoomResult(room);
+}
+
+function renderRoomResult(room) {
+  var bldId = room.building_id || null;
+  var bld = bldId ? BLDG[bldId] : null;
+  var bldName = bld ? bld.name : 'Campus';
+  destCoord = bld ? {lat:bld.lat, lng:bld.lng} : null;
+
+  // Find best nav path
+  var path = findBestPath(room.id, bldId);
+
+  // Header — orange/brown for room mode
+  document.getElementById('rhdr').className = 'rhdr room-hdr';
+  document.getElementById('rico').textContent = ROOM_ICONS[room.type] || '🚪';
+  document.getElementById('rmsg').textContent = 'Go to ' + room.name + ', Room ' + room.room_number + '.';
+  document.getElementById('rbld').textContent = '📍 ' + bldName + ' · Floor ' + room.floor;
+
+  // Floor pill
+  var pill = document.getElementById('floorPill');
+  pill.textContent = '📊 Floor ' + room.floor + '  ·  Room ' + room.room_number;
+  pill.style.display = 'inline-flex';
+
+  // Walk bar
+  if (bld) {
+    document.getElementById('wt').textContent = bld.mins + ' min';
+    document.getElementById('wdesc').textContent = '~' + bld.dist + 'm from Main Gate';
+    document.getElementById('wbar').style.display = 'flex';
+  } else {
+    document.getElementById('wbar').style.display = 'none';
+  }
+
+  // Room details
+  document.getElementById('roomNo').textContent = room.room_number || '—';
+  document.getElementById('roomFl').textContent = room.floor ? 'Floor ' + room.floor : '—';
+  document.getElementById('roomBld').textContent = bldName;
+  if (room.capacity) {
+    document.getElementById('roomCap').textContent = room.capacity + ' seats';
+    document.getElementById('capDiv').style.display = 'block';
+  } else {
+    document.getElementById('capDiv').style.display = 'none';
+  }
+  document.getElementById('roomSec').style.display = 'block';
+
+  // No staff for direct room search
+  document.getElementById('staffSec').style.display = 'none';
+
+  // Directions
+  renderDirections(path);
+
+  // Show card
+  sh('rcard'); hd('nores');
+  document.getElementById('rcard').scrollIntoView({behavior:'smooth', block:'start'});
+  updateMapPanel(bld, bldName, room);
+}
+
+// ═══════════════════════════════════════════════════
+//  MAIN SEARCH (keyword/problem based)
+// ═══════════════════════════════════════════════════
+async function doSearch() {
+  if (!db) return;
+  closeDropdown();
+  var q = document.getElementById('searchInput').value.trim();
+  if (!q) return;
+
+  sh('ldg'); hd('rcard'); hd('nores');
+  document.getElementById('searchBtn').disabled = true;
+
+  try {
+    // STEP 1 — Try direct room number match
+    var directRoom = findRoomByQuery(q);
+    if (directRoom) {
+      hd('ldg');
+      document.getElementById('searchBtn').disabled = false;
+      renderRoomResult(directRoom);
+      return;
+    }
+
+    // STEP 2 — Try keyword/problem match
+    var ql = q.toLowerCase();
+    var matched = null;
+    for (var i = 0; i < allKeywords.length; i++) {
+      var e = allKeywords[i];
+      var hit = (e.keywords||[]).some(function(kw) {
+        return ql.includes(kw.toLowerCase()) || kw.toLowerCase().includes(ql);
+      });
+      if (hit) { matched = e; break; }
+    }
+
+    hd('ldg');
+    document.getElementById('searchBtn').disabled = false;
+
+    if (!matched) { sh('nores'); return; }
+
+    // Fetch room and staff from Firestore
+    var roomSnap = null, staffSnap = null;
+    if (matched.destination_room_id) roomSnap = await db.collection('rooms').doc(matched.destination_room_id).get();
+    if (matched.staff_id) staffSnap = await db.collection('staff').doc(matched.staff_id).get();
+
+    var room = roomSnap && roomSnap.exists ? Object.assign({id:roomSnap.id}, roomSnap.data()) : null;
+    var staff = staffSnap && staffSnap.exists ? Object.assign({id:staffSnap.id}, staffSnap.data()) : null;
+
+    var bldId = (room && room.building_id) || (staff && staff.building_id) || null;
+    var bld = bldId ? BLDG[bldId] : null;
+    var bldName = bld ? bld.name : 'Campus';
+    destCoord = bld ? {lat:bld.lat, lng:bld.lng} : null;
+
+    var path = findBestPath(matched.destination_room_id, bldId);
+
+    renderProblemResult(matched, room, staff, bldName, bld, path);
+    sh('rcard'); hd('nores');
+    document.getElementById('rcard').scrollIntoView({behavior:'smooth', block:'start'});
+    updateMapPanel(bld, bldName, room);
+
+  } catch(e) {
+    hd('ldg');
+    document.getElementById('searchBtn').disabled = false;
+    console.error('Search error:', e);
+    sh('nores');
+  }
+}
+
+// ═══════════════════════════════════════════════════
+//  FIND BEST NAV PATH
+// ═══════════════════════════════════════════════════
+function findBestPath(roomId, bldId) {
+  if (!allPaths.length) return null;
+  // Match by room ID in path destination
+  if (roomId) {
+    for (var i = 0; i < allPaths.length; i++) {
+      var p = allPaths[i];
+      if ((p.to||'').toLowerCase().includes(roomId.toLowerCase())) return p;
+    }
+  }
+  // Match by building name keyword
+  if (bldId && BLDG[bldId]) {
+    var bname = BLDG[bldId].name.toLowerCase().split(' ')[0];
+    for (var j = 0; j < allPaths.length; j++) {
+      if ((allPaths[j].to||'').toLowerCase().includes(bname)) return allPaths[j];
+    }
+  }
+  return null;
+}
+
+// ═══════════════════════════════════════════════════
+//  RENDER PROBLEM RESULT
+// ═══════════════════════════════════════════════════
+function renderProblemResult(matched, room, staff, bldName, bld, path) {
+  document.getElementById('rhdr').className = 'rhdr';
+  document.getElementById('rico').textContent = ROOM_ICONS[room&&room.type] || '📍';
+  document.getElementById('rmsg').textContent = matched.message || 'Found it!';
+  document.getElementById('rbld').textContent = '📍 ' + bldName + (room ? ' · Room ' + (room.room_number||'') : '') + (room&&room.floor ? ' · Floor ' + room.floor : '');
+  document.getElementById('floorPill').style.display = 'none';
+
+  // Walk bar
+  if (bld) {
+    document.getElementById('wt').textContent = bld.mins + ' min';
+    document.getElementById('wdesc').textContent = '~' + bld.dist + 'm from Main Gate';
+    document.getElementById('wbar').style.display = 'flex';
+  } else {
+    document.getElementById('wbar').style.display = 'none';
+  }
+
+  // Room details
+  if (room) {
+    document.getElementById('roomNo').textContent = room.room_number || '—';
+    document.getElementById('roomFl').textContent = room.floor ? 'Floor ' + room.floor : '—';
+    document.getElementById('roomBld').textContent = bldName;
+    if (room.capacity) { document.getElementById('roomCap').textContent = room.capacity + ' seats'; document.getElementById('capDiv').style.display = 'block'; }
+    else document.getElementById('capDiv').style.display = 'none';
+    document.getElementById('roomSec').style.display = 'block';
+  } else {
+    document.getElementById('roomSec').style.display = 'none';
+  }
+
+  // Staff
+  if (staff) {
+    var col = avatarColor(staff.name||'');
+    var av = document.getElementById('stAv');
+    av.textContent = initials(staff.name||'?'); av.style.background = col.bg; av.style.color = col.c;
+    document.getElementById('stName').textContent = staff.name || '—';
+    document.getElementById('stRole').textContent = staff.role || '—';
+    document.getElementById('stTime').innerHTML = '🕐 ' + (staff.timing||'See office');
+    document.getElementById('stRoom').innerHTML = '📍 ' + (staff.room_id ? 'Room ' + staff.room_id : bldName);
+    var ct = document.getElementById('stContact'); ct.innerHTML = '';
+    if (staff.phone) ct.innerHTML += '<a class="cbtn grn" href="tel:' + staff.phone + '">📞 ' + staff.phone + '</a>';
+    if (staff.email) ct.innerHTML += '<a class="cbtn bl" href="mailto:' + staff.email + '">✉️ Email</a>';
+    document.getElementById('staffSec').style.display = 'block';
+  } else {
+    document.getElementById('staffSec').style.display = 'none';
+  }
+
+  renderDirections(path);
+}
+
+function renderDirections(path) {
+  if (path && path.waypoints && path.waypoints.length) {
+    var dl = document.getElementById('dirList'); dl.innerHTML = '';
+    path.waypoints.forEach(function(w, i) {
+      dl.innerHTML += '<div class="dstep"><div class="dnum">' + (i+1) + '</div>' +
+        '<div><div class="dins">' + w.instruction + '</div><div class="dlm">' + (w.landmark||'') + '</div></div></div>';
+    });
+    document.getElementById('dirSec').style.display = 'block';
+  } else {
+    document.getElementById('dirSec').style.display = 'none';
+  }
+}
+
+// ═══════════════════════════════════════════════════
+//  HELPERS
+// ═══════════════════════════════════════════════════
+function sh(id) { document.getElementById(id).classList.add('show'); }
+function hd(id) { document.getElementById(id).classList.remove('show'); }
+
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    var inp = document.getElementById('searchInput');
+    if (inp) inp.focus();
+  }, 400);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Campus GPS — Firebase Uploader</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Sora:wght@300;400;500;600&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0d1117; --bg2:#161b22; --bg3:#21262d;
+  --border:#30363d; --text:#e6edf3; --muted:#7d8590;
+  --accent:#f78166; --green:#3fb950; --blue:#58a6ff;
+  --orange:#e3b341; --red:#f85149; --radius:10px;
+}
+
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+.header{background:var(--bg2);border-bottom:1px solid var(--border);padding:16px 28px;display:flex;align-items:center;gap:14px}
+.logo{width:38px;height:38px;background:linear-gradient(135deg,#f78166,#e3b341);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.header h1{font-size:15px;font-weight:600}
+.header p{font-size:11px;color:var(--muted);margin-top:2px}
+.hright{margin-left:auto}
+.jbadge{font-family:'DM Mono',monospace;font-size:10px;padding:4px 10px;border-radius:6px;border:1px solid var(--border);color:var(--muted);background:var(--bg3);transition:all .3s}
+.jbadge.ok{border-color:var(--green);color:var(--green)}
+.jbadge.err{border-color:var(--red);color:var(--red)}
+
+.layout{display:grid;grid-template-columns:360px 1fr;min-height:calc(100vh - 71px)}
+
+/* Left */
+.left{background:var(--bg2);border-right:1px solid var(--border);padding:22px 20px;display:flex;flex-direction:column;gap:20px;overflow-y:auto;max-height:calc(100vh - 71px)}
+
+.slabel{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+
+.steps{display:flex;flex-direction:column}
+.step{display:flex;gap:11px;padding:8px 0;position:relative}
+.step:not(:last-child)::after{content:'';position:absolute;left:12px;top:33px;width:1px;height:calc(100% - 12px);background:var(--border)}
+.sdot{width:26px;height:26px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);flex-shrink:0;position:relative;z-index:1;transition:all .25s}
+.step.active .sdot{background:var(--blue);border-color:var(--blue);color:#fff}
+.step.done   .sdot{background:var(--green);border-color:var(--green);color:#fff}
+.step.err    .sdot{background:var(--red);border-color:var(--red);color:#fff}
+.sbody{flex:1;padding-top:2px}
+.stitle{font-size:12px;font-weight:500}
+.ssub{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.5}
+
+.jbox{background:var(--bg3);border:1px dashed var(--border);border-radius:var(--radius);padding:13px;transition:border-color .3s,border-style .3s}
+.jbox.ok{border-color:var(--green);border-style:solid}
+.jbox.err{border-color:var(--red);border-style:solid}
+.jpath{font-family:'DM Mono',monospace;font-size:11px;color:var(--orange);margin-bottom:8px}
+.jhint{font-size:11px;color:var(--muted);line-height:1.6}
+.jhint code{font-family:'DM Mono',monospace;color:var(--orange);font-size:10px}
+.jstats{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:10px}
+.jstat{background:var(--bg);border-radius:6px;padding:5px 8px;display:flex;justify-content:space-between}
+.jstat-n{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted)}
+.jstat-v{font-family:'DM Mono',monospace;font-size:10px;color:var(--green)}
+
+.cfghint{font-size:11px;color:var(--muted);background:var(--bg3);border:1px dashed var(--border);border-radius:var(--radius);padding:10px 12px;line-height:1.6;margin-bottom:8px}
+.cfghint code{font-family:'DM Mono',monospace;color:var(--orange);font-size:10px}
+textarea{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-family:'DM Mono',monospace;font-size:10px;padding:10px;outline:none;resize:vertical;min-height:105px;transition:border-color .2s;line-height:1.6}
+textarea:focus{border-color:var(--blue)}
+textarea::placeholder{color:var(--muted)}
+
+.brow{display:flex;gap:7px;margin-top:8px}
+.btn{padding:9px 14px;border-radius:var(--radius);border:none;font-family:'Sora',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:7px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-blue{background:var(--blue);color:#0d1117;flex:1}
+.btn-blue:hover:not(:disabled){opacity:.85}
+.btn-green{background:var(--green);color:#0d1117;width:100%}
+.btn-green:hover:not(:disabled){opacity:.85}
+.btn-outline{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--text);color:var(--text)}
+
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.chip{background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:6px 9px;display:flex;align-items:center;gap:6px;transition:border-color .3s}
+.chip.uploading{border-color:var(--blue)}
+.chip.done{border-color:var(--green)}
+.chip.err{border-color:var(--red)}
+.chip-icon{font-size:12px}
+.chip-name{font-family:'DM Mono',monospace;color:var(--text);font-size:10px}
+.chip-count{margin-left:auto;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted)}
+
+/* Right */
+.right{background:var(--bg);display:flex;flex-direction:column}
+.chead{display:flex;align-items:center;gap:10px;padding:13px 20px;border-bottom:1px solid var(--border);background:var(--bg2)}
+.cdots{display:flex;gap:6px}
+.cdots span{width:12px;height:12px;border-radius:50%}
+.dr{background:#ff5f57}.dy{background:#febc2e}.dg{background:#28c840}
+.ctitle{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted)}
+.cbadge{margin-left:auto;font-family:'DM Mono',monospace;font-size:10px;padding:3px 8px;border-radius:4px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);transition:all .3s}
+.cbadge.live{border-color:var(--green);color:var(--green)}
+
+.cbody{flex:1;padding:18px 20px;font-family:'DM Mono',monospace;font-size:11px;line-height:1.9;overflow-y:auto;max-height:calc(100vh - 71px - 51px - 52px)}
+.ll{display:flex;gap:10px;align-items:flex-start}
+.lt{color:var(--muted);flex-shrink:0;font-size:10px;padding-top:1px;min-width:52px}
+.lm{flex:1;word-break:break-all}
+.l-info .lm{color:var(--text)}.l-ok .lm{color:var(--green)}.l-err .lm{color:var(--red)}
+.l-warn .lm{color:var(--orange)}.l-dim .lm{color:var(--muted)}.l-blue .lm{color:var(--blue)}
+.l-sec .lm{color:var(--accent);font-weight:500}
+
+.pwrap{padding:11px 20px;border-top:1px solid var(--border);background:var(--bg2)}
+.ptrack{height:3px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.pfill{height:100%;background:var(--green);border-radius:2px;width:0%;transition:width .35s ease}
+.plabels{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-top:5px}
+
+.sucbox{display:none;margin:18px;background:rgba(63,185,80,.08);border:1px solid var(--green);border-radius:var(--radius);padding:16px 18px}
+.sucbox.show{display:block}
+.sucbox h3{color:var(--green);font-size:13px;margin-bottom:6px}
+.sucbox p{color:var(--muted);font-size:11px;line-height:1.8}
+.sucbox a{color:var(--blue);text-decoration:none}
+.sucbox a:hover{text-decoration:underline}
+.sucbox code{font-family:'DM Mono',monospace;color:var(--orange);font-size:10px}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{width:13px;height:13px;border:2px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">🗺️</div>
+  <div>
+    <h1>Campus GPS — Firebase Uploader</h1>
+    <p id="uniLine">Reading campus_sample_data.json...</p>
+  </div>
+  <div class="hright">
+    <span class="jbadge" id="jbadge">⟳ loading JSON</span>
+  </div>
+</div>
+
+<div class="layout">
+
+<!-- ══ LEFT ══ -->
+<div class="left">
+
+  <div>
+    <div class="slabel">Progress</div>
+    <div class="steps">
+      <div class="step active" id="s1"><div class="sdot">1</div><div class="sbody"><div class="stitle">Load JSON data</div><div class="ssub">Reads campus_sample_data.json automatically</div></div></div>
+      <div class="step" id="s2"><div class="sdot">2</div><div class="sbody"><div class="stitle">Create Firebase project</div><div class="ssub">console.firebase.google.com → Add project</div></div></div>
+      <div class="step" id="s3"><div class="sdot">3</div><div class="sbody"><div class="stitle">Enable Firestore</div><div class="ssub">Firestore Database → Create → Test mode → asia-south1</div></div></div>
+      <div class="step" id="s4"><div class="sdot">4</div><div class="sbody"><div class="stitle">Paste Firebase config</div><div class="ssub">Project Settings → General → Web App → Config</div></div></div>
+      <div class="step" id="s5"><div class="sdot">5</div><div class="sbody"><div class="stitle">Upload all data</div><div class="ssub" id="docSummary">Waiting for JSON...</div></div></div>
+      <div class="step" id="s6"><div class="sdot">6</div><div class="sbody"><div class="stitle">Done — start building!</div><div class="ssub">Your Firestore data is live 🚀</div></div></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="slabel">Data source</div>
+    <div class="jbox" id="jbox">
+      <div class="jpath">📄 campus_sample_data.json</div>
+      <div class="jhint" id="jhint">
+        Keep this HTML file in the <strong>same folder</strong> as <code>campus_sample_data.json</code>.<br>
+        Open using a local server — <strong>not</strong> by double-clicking.<br><br>
+        <code>VS Code:</code> Right-click → Open with Live Server<br>
+        <code>Terminal:</code> <code>npx serve .</code> then open the URL
+      </div>
+      <div class="jstats" id="jstats" style="display:none"></div>
+    </div>
+  </div>
+
+  <div id="cfgsec">
+    <div class="slabel">Firebase config</div>
+    <div class="cfghint">Copy from: <code>⚙️ Project Settings → General → Your Apps → Web → firebaseConfig</code></div>
+    <textarea id="cfginput" placeholder='{
+  apiKey: "AIza...",
+  authDomain: "your-app.firebaseapp.com",
+  projectId: "your-project-id",
+  storageBucket: "your-app.appspot.com",
+  messagingSenderId: "123456",
+  appId: "1:123456:web:abc"
+}'></textarea>
+    <div class="brow">
+      <button class="btn btn-outline" onclick="tryDemo()">Try demo</button>
+      <button class="btn btn-blue" id="connectBtn" onclick="connectFB()">Connect →</button>
+    </div>
+  </div>
+
+  <div id="collsec" style="display:none">
+    <div class="slabel">Collections to upload</div>
+    <div class="chips" id="chipsGrid"></div>
+    <button class="btn btn-green" id="uploadBtn" onclick="startUpload()" style="margin-top:12px" disabled>
+      Loading data...
+    </button>
+  </div>
+
+</div>
+
+<!-- ══ RIGHT ══ -->
+<div class="right">
+  <div class="chead">
+    <div class="cdots"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>
+    <span class="ctitle">campus-gps — firestore-uploader</span>
+    <span class="cbadge" id="cbadge">0 / 0 docs</span>
+  </div>
+
+  <div class="cbody" id="cbody">
+    <div class="ll l-dim"><span class="lt">--:--:--</span><span class="lm">Campus GPS Firebase Uploader ready.</span></div>
+    <div class="ll l-dim"><span class="lt">--:--:--</span><span class="lm">Fetching campus_sample_data.json...</span></div>
+    <div class="ll l-dim"><span class="lt">--:--:--</span><span class="lm">────────────────────────────────────</span></div>
+  </div>
+
+  <div class="sucbox" id="sucbox">
+    <h3>🎉 All data uploaded to Firestore!</h3>
+    <p>
+      Your Firestore database now has all 8 collections live.<br>
+      <a href="https://console.firebase.google.com" target="_blank">Open Firebase Console →</a> to verify.<br><br>
+      <strong style="color:#e6edf3">Use this in your React app:</strong><br>
+      <code>const result = await smartSearch("I lost my ID card")</code><br>
+      <code>// returns: room, staff, directions — all from Firestore</code><br><br>
+      <strong style="color:#e6edf3">Next step:</strong> Build the Smart Search UI (Phase 2) 🚀
+    </p>
+  </div>
+
+  <div class="pwrap">
+    <div class="ptrack"><div class="pfill" id="pfill"></div></div>
+    <div class="plabels">
+      <span id="pstatus">Waiting for campus_sample_data.json...</span>
+      <span id="ppct">0%</span>
+    </div>
+  </div>
+</div>
+
+</div><!-- /layout -->
+
+<!-- Firebase SDK (compat — works with plain script tags) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+<script>
+// ── State ──────────────────────────────────────────────────────────────────
+let db = null;
+let CAMPUS_DATA = null;
+let TOTAL_DOCS  = 0;
+let uploadedDocs = 0;
+
+const COLLECTIONS = [
+  { key:'university',        icon:'🏛️', label:'university'   },
+  { key:'buildings',         icon:'🏢', label:'buildings'    },
+  { key:'rooms',             icon:'🚪', label:'rooms'        },
+  { key:'staff',             icon:'👤', label:'staff'        },
+  { key:'query_keyword_map', icon:'🔍', label:'query_map'    },
+  { key:'navigation_paths',  icon:'🗺️', label:'nav_paths'    },
+  { key:'departments',       icon:'📚', label:'departments'  },
+  { key:'notices',           icon:'📢', label:'notices'      },
+];
+
+// ── Logging ────────────────────────────────────────────────────────────────
+function ts() { return new Date().toTimeString().slice(0,8); }
+
+function log(msg, type='info') {
+  const b = document.getElementById('cbody');
+  const d = document.createElement('div');
+  d.className = `ll l-${type}`;
+  d.innerHTML = `<span class="lt">${ts()}</span><span class="lm">${msg}</span>`;
+  b.appendChild(d);
+  b.scrollTop = b.scrollHeight;
+}
+
+function setProgress(done, total, status) {
+  const pct = total ? Math.round((done/total)*100) : 0;
+  document.getElementById('pfill').style.width   = pct+'%';
+  document.getElementById('ppct').textContent    = pct+'%';
+  document.getElementById('pstatus').textContent = status;
+  document.getElementById('cbadge').textContent  = `${done} / ${total} docs`;
+  if (done > 0) document.getElementById('cbadge').classList.add('live');
+}
+
+function setStep(n, state) { document.getElementById('s'+n).className = 'step '+state; }
+function setChip(key, state) { const e = document.getElementById('chip-'+key); if(e) e.className='chip '+state; }
+
+// ── Fetch & parse campus_sample_data.json ──────────────────────────────────
+async function loadJSON() {
+  try {
+    const res = await fetch('./campus_sample_data.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status} — file not found`);
+    const raw = await res.json();
+
+    // ── Normalise university → always an array with id field ──
+    if (!Array.isArray(raw.university)) {
+      raw.university = [{ id:'LSU', ...raw.university }];
+    }
+
+    // ── Add ids to query_keyword_map if missing ──
+    raw.query_keyword_map = (raw.query_keyword_map || []).map((e,i) => ({
+      id: e.id || `QKM${String(i+1).padStart(3,'0')}`,
+      ...e
+    }));
+
+    CAMPUS_DATA = raw;
+
+    // Count total documents
+    TOTAL_DOCS = COLLECTIONS.reduce((s, m) => {
+      const arr = CAMPUS_DATA[m.key];
+      return s + (Array.isArray(arr) ? arr.length : 0);
+    }, 0);
+
+    // ── Update header ──
+    const uniName = CAMPUS_DATA.university[0]?.name || 'Lucknow State University';
+    document.getElementById('uniLine').textContent =
+      `${uniName} · ${TOTAL_DOCS} documents · 8 collections`;
+    document.getElementById('docSummary').textContent =
+      `${TOTAL_DOCS} documents across 8 collections`;
+
+    // ── JSON badge & box ──
+    const badge = document.getElementById('jbadge');
+    badge.textContent = `✓ JSON loaded`;
+    badge.className   = 'jbadge ok';
+    const box  = document.getElementById('jbox');
+    box.className     = 'jbox ok';
+    const hint = document.getElementById('jhint');
+    hint.textContent  = `✓ Loaded successfully — ${TOTAL_DOCS} documents ready to upload.`;
+
+    // ── Stats grid ──
+    const grid = document.getElementById('jstats');
+    grid.style.display = 'grid';
+    COLLECTIONS.forEach(m => {
+      const count = Array.isArray(CAMPUS_DATA[m.key]) ? CAMPUS_DATA[m.key].length : 0;
+      grid.innerHTML += `<div class="jstat"><span class="jstat-n">${m.icon} ${m.label}</span><span class="jstat-v">${count}</span></div>`;
+    });
+
+    // ── Console ──
+    log(`✓ campus_sample_data.json loaded`, 'ok');
+    log(`  University : ${uniName}`, 'dim');
+    log(`  Total docs : ${TOTAL_DOCS}`, 'dim');
+    log('', 'dim');
+    COLLECTIONS.forEach(m => {
+      const n = Array.isArray(CAMPUS_DATA[m.key]) ? CAMPUS_DATA[m.key].length : 0;
+      log(`  ${m.icon} ${m.label.padEnd(18)} ${n} docs`, 'dim');
+    });
+    log('────────────────────────────────────', 'dim');
+    log('Paste your Firebase config and click Connect →', 'blue');
+
+    // ── Build chips, enable upload btn ──
+    buildChips();
+    setStep(1, 'done');
+    setStep(2, 'active');
+    setProgress(0, TOTAL_DOCS, 'JSON loaded — connect Firebase to continue');
+
+  } catch(err) {
+    const badge = document.getElementById('jbadge');
+    badge.textContent = '✗ JSON error';
+    badge.className   = 'jbadge err';
+    document.getElementById('jbox').className = 'jbox err';
+    document.getElementById('jhint').innerHTML =
+      `<strong style="color:#f85149">✗ Could not load campus_sample_data.json</strong><br><br>` +
+      `Both files must be in the <strong>same folder</strong> and served via a local server.<br><br>` +
+      `<code>VS Code:</code> Right-click this HTML → Open with Live Server<br>` +
+      `<code>Terminal:</code> <code>npx serve .</code> then open the URL shown<br>` +
+      `<code>Python:</code> <code>python -m http.server 8080</code>`;
+    log(`✗ Failed to load campus_sample_data.json`, 'err');
+    log(`  ${err.message}`, 'warn');
+    log('', 'dim');
+    log('You must open this file through a local server, not by', 'warn');
+    log('double-clicking — browsers block fetch() from file:// URLs.', 'warn');
+    setStep(1, 'err');
+    document.getElementById('pstatus').textContent = '✗ JSON load failed — see instructions above';
+  }
+}
+
+// ── Build collection chips ─────────────────────────────────────────────────
+function buildChips() {
+  const grid = document.getElementById('chipsGrid');
+  grid.innerHTML = '';
+  COLLECTIONS.forEach(m => {
+    const n = Array.isArray(CAMPUS_DATA[m.key]) ? CAMPUS_DATA[m.key].length : 0;
+    grid.innerHTML +=
+      `<div class="chip" id="chip-${m.key}">
+        <span class="chip-icon">${m.icon}</span>
+        <span class="chip-name">${m.label}</span>
+        <span class="chip-count">${n}</span>
+      </div>`;
+  });
+  const btn = document.getElementById('uploadBtn');
+  btn.disabled = false;
+  btn.textContent = `Upload all ${TOTAL_DOCS} documents →`;
+}
+
+// ── Demo config ────────────────────────────────────────────────────────────
+function tryDemo() {
+  document.getElementById('cfginput').value =
+`{
+  apiKey: "REPLACE_WITH_YOUR_KEY",
+  authDomain: "your-project.firebaseapp.com",
+  projectId: "your-project-id",
+  storageBucket: "your-project.appspot.com",
+  messagingSenderId: "000000000000",
+  appId: "1:000000:web:000000"
+}`;
+  log('Demo config loaded — replace all values with your real Firebase config.', 'warn');
+}
+
+// ── Parse Firebase config (handles unquoted JS object keys) ───────────────
+function parseConfig(raw) {
+  try {
+    let c = raw.trim()
+      .replace(/^const\s+\w+\s*=\s*/,'')
+      .replace(/;?\s*$/,'')
+      .replace(/\/\/[^\n]*/g,'');
+    c = c.replace(/([{,]\s*)([a-zA-Z_]\w*)\s*:/g,'$1"$2":');
+    return JSON.parse(c);
+  } catch { return null; }
+}
+
+// ── Connect to Firebase ────────────────────────────────────────────────────
+function connectFB() {
+  const raw = document.getElementById('cfginput').value.trim();
+  if (!raw) { log('Paste your Firebase config first.', 'err'); return; }
+  const cfg = parseConfig(raw);
+  if (!cfg || !cfg.projectId) {
+    log('Could not parse the config. Copy it exactly from Firebase Console.', 'err');
+    return;
+  }
+  if (cfg.projectId.toLowerCase().includes('replace') ||
+      cfg.projectId.toLowerCase().includes('your-project')) {
+    log('Please replace placeholder values with your real Firebase project config!', 'warn');
+    return;
+  }
+  log('────────────────────────────────────', 'dim');
+  log(`Connecting to Firebase project: ${cfg.projectId}`, 'info');
+  try {
+    if (!firebase.apps.length) firebase.initializeApp(cfg);
+    db = firebase.firestore();
+    log(`✓ Firebase connected!`, 'ok');
+    log(`  projectId   : ${cfg.projectId}`, 'dim');
+    log(`  authDomain  : ${cfg.authDomain}`, 'dim');
+    log('────────────────────────────────────', 'dim');
+    log(`${TOTAL_DOCS} documents ready — click Upload to begin.`, 'blue');
+
+    setStep(2,'done'); setStep(3,'done'); setStep(4,'done'); setStep(5,'active');
+    document.getElementById('cfgsec').style.display  = 'none';
+    document.getElementById('collsec').style.display = 'block';
+    setProgress(0, TOTAL_DOCS, 'Connected — click Upload to begin');
+  } catch(e) {
+    log('Firebase init failed: ' + e.message, 'err');
+    log('Double-check your config values and try again.', 'warn');
+  }
+}
+
+// ── Upload one collection ──────────────────────────────────────────────────
+async function uploadCollection(key, items) {
+  log('', 'dim');
+  log(`📂 ${key}  (${items.length} docs)`, 'sec');
+  setChip(key, 'uploading');
+
+  // Chunk into batches of 400 (Firestore limit is 500)
+  for (let i = 0; i < items.length; i += 400) {
+    const batch = db.batch();
+    items.slice(i, i+400).forEach(item => {
+      const data  = { ...item };
+      const docId = (data.id || `doc_${i}`).toString();
+      delete data.id;
+      batch.set(db.collection(key).doc(docId), data);
+    });
+    await batch.commit();
+  }
+
+  items.forEach(item => {
+    const label = item.name || item.title || item.from || item.short || '';
+    log(`  ✓ ${String(item.id||'').padEnd(10)}  ${label}`, 'ok');
+    uploadedDocs++;
+    setProgress(uploadedDocs, TOTAL_DOCS, `Uploading ${key}...`);
+  });
+
+  setChip(key, 'done');
+  log(`✅ ${key} — done`, 'ok');
+}
+
+// ── Full upload sequence ───────────────────────────────────────────────────
+async function startUpload() {
+  if (!db)          { log('Not connected to Firebase.', 'err'); return; }
+  if (!CAMPUS_DATA) { log('JSON not loaded yet.', 'err'); return; }
+
+  const btn = document.getElementById('uploadBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="spin"></div>&nbsp;Uploading...';
+  uploadedDocs  = 0;
+
+  log('', 'dim');
+  log('══════════════════════════════════════', 'dim');
+  log('  Uploading campus data to Firestore', 'blue');
+  log(`  Source  : campus_sample_data.json`, 'dim');
+  log(`  Total   : ${TOTAL_DOCS} documents`, 'dim');
+  log('══════════════════════════════════════', 'dim');
+
+  try {
+    for (const meta of COLLECTIONS) {
+      const items = CAMPUS_DATA[meta.key];
+      if (!Array.isArray(items) || items.length === 0) {
+        log(`⚠ ${meta.key} — no data, skipping`, 'warn');
+        continue;
+      }
+      await uploadCollection(meta.key, items);
+    }
+
+    log('', 'dim');
+    log('══════════════════════════════════════', 'dim');
+    log(`  🎉 ALL ${TOTAL_DOCS} DOCUMENTS UPLOADED!`, 'ok');
+    log('══════════════════════════════════════', 'dim');
+    log('Open Firebase Console to verify:', 'blue');
+    log('  https://console.firebase.google.com', 'dim');
+
+    setProgress(TOTAL_DOCS, TOTAL_DOCS, '🎉 Upload complete!');
+    setStep(5,'done'); setStep(6,'active');
+    document.getElementById('sucbox').classList.add('show');
+    btn.innerHTML = '✅ Upload complete!';
+    btn.style.background = 'var(--green)';
+
+  } catch(e) {
+    log('', 'dim');
+    log('❌ Upload failed: ' + e.message, 'err');
+    log('', 'dim');
+    log('Common fixes:', 'warn');
+    log('  • Enable Firestore in Firebase Console first', 'dim');
+    log('  • Create database in "test mode" (not locked)', 'dim');
+    log('  • Check your projectId matches your Firebase project', 'dim');
+    setStep(5,'err');
+    btn.disabled = false;
+    btn.innerHTML = '↺ Retry upload';
+  }
+}
+
+// ── Boot ───────────────────────────────────────────────────────────────────
+loadJSON();
+</script>
+</body>
+</html>
